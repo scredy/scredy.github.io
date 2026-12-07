@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { whyMico, stats } from '../../data/catalog';
+import { site } from '../../config';
+---
+<Base title="About us: our story, vision and mission" description="Founded in 2015, Mico Ceylon Organics is a Sri Lankan producer and exporter of certified organic fruit products. Read our story, vision and mission.">
+  <Banner title="About Mico Ceylon Organics" intro={`${site.tagline}. A certified organic fruit producer and exporter from Gampaha, Sri Lanka, since ${site.founded}.`} crumbs={[{ href: '/about/', label: 'About us' }]} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack" style="gap:18px">
+        <span class="eyebrow">Our story</span>
+        <h2>Organic fruit from Sri Lanka, made for the world</h2>
+        <p class="muted">Mico Ceylon Organics (Private) Ltd was established in {site.founded} in Gampaha, Sri Lanka. We produce certified organic dehydrated fruit, fruit powders, canned and bottled fruit and king coconut water for importers, distributors, food manufacturers and private label brands.</p>
+        <p class="muted">We work directly with local organic farmers and process fruit in our own facility. Today we are Sri Lanka's largest producer of dried banana, with year-round supply.</p>
+        <p class="hint">[Mico to add: founders, key milestones and markets served.]</p>
+      </div>
+      <Photo alt="Mico team at the factory" hint="Team or factory exterior" height={400} />
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+      <div class="card"><div class="card-body" style="padding:32px"><span class="eyebrow">Our vision</span><p style="font-size:19px;color:var(--ink)">To become one of the leading and most recognised organic food exporters in South Asia, empowering local organic farmers and the rural economy.</p></div></div>
+      <div class="card"><div class="card-body" style="padding:32px"><span class="eyebrow">Our mission</span><p style="font-size:19px;color:var(--ink)">To source the finest raw materials and use sustainable, healthy manufacturing to provide high-quality organic foods, including convenient dried fruit for health-conscious customers.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-label="Key figures">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px">
+      {stats.map((s) => (
+        <div style="border-top:3px solid var(--green);padding-top:16px">
+          <div style="font-family:var(--font-head);font-size:36px;font-weight:700;color:var(--green);line-height:1.1">{s.big}</div>
+          <div class="muted">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="why-mico">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Why Mico</span><h2>Why global buyers choose Mico</h2></div>
+      <div class="grid five">
+        {whyMico.map((w) => (
+          <div class="stack" style="gap:10px"><span class="icon-tile"><Icon name={w.icon} /></span><h3 style="font-size:18px">{w.title}</h3><p class="muted" style="font-size:15px">{w.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap grid">
+      <a href="/about/process/" class="card"><div class="card-body"><h3>Our process</h3><p>How fruit moves from farm to export container.</p><span class="link">Read more →</span></div></a>
+      <a href="/about/process/#capacity" class="card"><div class="card-body"><h3>Capacity and quality control</h3><p>Monthly volumes, lead times and quality checks.</p><span class="link">Read more →</span></div></a>
+      <a href="/about/supply-chain/" class="card"><div class="card-body"><h3>Supply chain and farmers</h3><p>Our network of local organic smallholder farmers.</p><span class="link">Read more →</span></div></a>
+      <a href="/about/gallery/" class="card"><div class="card-body"><h3>Gallery</h3><p>Photos of our farms, fruit and factory.</p><span class="link">View gallery →</span></div></a>
+    </div>
+  </section>
+  <CtaBanner />
+</Base>

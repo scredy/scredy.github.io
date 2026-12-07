@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { processSteps } from '../../data/catalog';
+import { processVideoId } from '../../config';
+const capacity: [string, string][] = [
+  ['Dried fruit', '20 MT per month'],
+  ['Canned and bottled products', '100,000 units per month'],
+  ['Capacity per product', ''],
+  ['Number of shifts', ''],
+  ['Seasonal limits', ''],
+  ['Production lead time', ''],
+  ['Delivery lead time', ''],
+  ['Maximum order size', ''],
+];
+---
+<Base title="Our production process, capacity and quality control" description="See how Mico Ceylon Organics turns fresh Sri Lankan fruit into certified organic dried fruit, powders and canned products, with 20 MT of dried fruit per month.">
+  <Banner title="Our process and capacity" intro="From receiving fresh organic fruit to packing for export, every step happens in our own facility in Gampaha." crumbs={[{ href: '/about/', label: 'About us' }, { href: '/about/process/', label: 'Our process' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Production flow</span><h2>Step by step</h2></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+        {processSteps.map((s, i) => (
+          <div class="card">
+            <Photo alt={s.title} hint={s.title} height={160} />
+            <div class="card-body"><span class="eyebrow">Step {i + 1}</span><h3 style="font-size:18px">{s.title}</h3><p>{s.body}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap" style="max-width:960px">
+      <div class="head"><span class="eyebrow">Process video</span><h2>See our factory at work</h2></div>
+      {processVideoId
+        ? <div style="aspect-ratio:16/9;border-radius:16px;overflow:hidden"><iframe src={`https://www.youtube-nocookie.com/embed/${processVideoId}`} title="Mico production process video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>
+        : <div class="ph" style="aspect-ratio:16/9;height:auto;flex-direction:column;justify-content:center;align-items:center;gap:12px" role="img" aria-label="Production video placeholder"><span style="width:72px;height:72px;border-radius:36px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center"><Icon name="play" size={28} /></span>Process video</div>}
+    </div>
+  </section>
+
+  <section class="section" id="capacity">
+    <div class="wrap split" style="align-items:flex-start">
+      <div class="stack" style="gap:16px">
+        <span class="eyebrow">Capacity and quality control</span>
+        <h2>Volumes buyers can plan around</h2>
+        <p class="muted">Every batch is checked for colour, natural sweetness and moisture before packing, so buyers receive consistent quality from lot to lot.</p>
+        <p class="hint">[Mico to add: quality control steps, lab testing and traceability details.]</p>
+      </div>
+      <div class="table-box">
+        <table>
+          <tbody>
+            {capacity.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v || <span class="tbc">To be confirmed</span>}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <CtaBanner />
+</Base>

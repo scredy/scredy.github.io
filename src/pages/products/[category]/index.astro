@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Banner from '../../../components/Banner.astro';
+import ProductGrid from '../../../components/ProductGrid.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
+import { categories } from '../../../data/catalog';
+import { productsIn } from '../../../lib/products';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const items = productsIn(c.slug);
+---
+<Base title={`Organic ${c.name.toLowerCase()} supplier from Sri Lanka`} description={`${c.intro} Request a quote from Mico Ceylon Organics.`}>
+  <Banner title={c.name} intro={c.intro} crumbs={[{ href: '/products/', label: 'Products' }, { href: `/products/${c.slug}/`, label: c.name }]} />
+  <section class="section">
+    <div class="wrap">
+      <ProductGrid items={items} />
+    </div>
+  </section>
+  <CtaBanner />
+</Base>

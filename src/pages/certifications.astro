@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { certifications } from '../data/catalog';
+---
+<Base title="Certifications: BRC, EU Organic, USDA Organic, ISO 22000" description="Mico Ceylon Organics is certified to BRC, EU Organic, USDA Organic (NOP), ISO 22000:2018, HACCP, Kosher and ROC. Download our certificates.">
+  <Banner title="Certifications and awards" intro="We are audited against international food safety and organic standards. Download each certificate for your supplier approval file." crumbs={[{ href: '/certifications/', label: 'Certifications' }]} />
+  <section class="section">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      {certifications.map((c) => (
+        <article class="card">
+          <div class="card-body" style="padding:28px;gap:12px">
+            {c.logo
+              ? <img src={c.logo} alt={`${c.name} logo`} style="height:72px;width:auto" loading="lazy" />
+              : <span class="badge" style="width:88px;height:88px;font-size:15px">{c.code}</span>}
+            <h2 style="font-size:22px">{c.name}</h2>
+            <p><strong>Issued by:</strong> {c.issuer}</p>
+            <p>{c.covers}</p>
+            {c.pdf
+              ? <a href={c.pdf} class="btn btn-line" download style="align-self:flex-start"><Icon name="download" size={20} />Download PDF</a>
+              : <span class="btn btn-line" aria-disabled="true" style="align-self:flex-start"><Icon name="download" size={20} />PDF coming soon</span>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Awards</span><h2>Awards and recognition</h2></div>
+      <p class="hint">[Mico to add awards here, or remove this section.]</p>
+    </div>
+  </section>
+  <CtaBanner />
+</Base>

@@ -1,0 +1,122 @@
+---
+import { site } from '../config';
+import { categories } from '../data/catalog';
+import Icon from './Icon.astro';
+
+const about = [
+  { href: '/about/', label: 'Our story, vision and mission' },
+  { href: '/about/#why-mico', label: 'Why Mico' },
+  { href: '/about/process/', label: 'Our process' },
+  { href: '/about/process/#capacity', label: 'Capacity and quality control' },
+  { href: '/about/supply-chain/', label: 'Supply chain and farmers' },
+  { href: '/about/gallery/', label: 'Gallery' },
+];
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About us', menu: about },
+  { href: '/certifications/', label: 'Certifications' },
+  { href: '/products/', label: 'Products', menu: [...categories.map((c) => ({ href: `/products/${c.slug}/`, label: c.name })), { href: '/products/', label: 'All products' }] },
+  { href: '/private-label/', label: 'Private label' },
+  { href: '/sustainability/', label: 'Sustainability' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span>Certified organic exporter · {site.address.city}, {site.address.country}</span>
+    <span class="row" style="gap:20px">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.phones[0].href}>{site.phones[0].label}</a>
+    </span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="header-in">
+    <a href="/" class="brand" aria-label={`${site.name} home`}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44"><rect width="64" height="64" rx="14" fill="var(--green)"/><path d="M20 44c0-14 10-24 26-26-2 16-12 26-26 26z" fill="var(--accent)"/></svg>
+      </span>
+      <span class="brand-text"><strong>{site.name}</strong><small>{site.tagline}</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="main-nav"><span class="sr">Menu</span><Icon name="menu" /></button>
+    <nav id="main-nav" aria-label="Main">
+      <ul class="nav">
+        {nav.map((item) => (
+          <li class={item.menu ? 'has-menu' : ''}>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            {item.menu && (
+              <>
+                <button class="sub-toggle" aria-expanded="false" aria-label={`Show ${item.label} links`}><Icon name="chevron" size={16} /></button>
+                <div class="mega">
+                  <ul>
+                    {item.menu.map((m) => <li><a href={m.href}>{m.label}</a></li>)}
+                  </ul>
+                </div>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a href="/contact/#quote" class="btn btn-accent quote-btn">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topbar { background: var(--green-deep); color: #E8F0E9; font-size: 14px; }
+  .topbar-in { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; padding-top: 8px; padding-bottom: 8px; }
+  .topbar a { text-decoration: none; }
+  .site-header { background: var(--white); border-bottom: 1px solid #E4E7DF; position: sticky; top: 0; z-index: 50; }
+  .header-in { max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 24px; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-text strong { font-family: var(--font-head); color: var(--green); font-size: 19px; }
+  .brand-text small { color: var(--ink-3); font-size: 13px; }
+  nav { display: flex; align-items: center; gap: 20px; }
+  .nav { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+  .nav > li { position: relative; display: flex; align-items: center; }
+  .nav > li > a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 9px; font-weight: 600; font-size: 15px; text-decoration: none; border-radius: 8px; }
+  .nav > li > a:hover, .nav > li > a[aria-current='page'] { color: var(--green); }
+  .nav > li > a[aria-current='page'] { box-shadow: inset 0 -3px 0 var(--accent); border-radius: 0; }
+  .sub-toggle { border: 0; background: transparent; color: var(--ink); width: 28px; height: 44px; margin-left: -8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .mega { position: absolute; top: 100%; left: 0; min-width: 270px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(18,53,31,.14); padding: 10px; display: none; }
+  .mega ul { list-style: none; margin: 0; padding: 0; }
+  .mega a { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; font-size: 15px; }
+  .mega a:hover { background: var(--soft); color: var(--green); }
+  .has-menu:hover .mega, .has-menu:focus-within .mega { display: block; }
+  .menu-btn { display: none; border: 1.5px solid var(--line); background: var(--white); border-radius: 10px; width: 48px; height: 48px; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  @media (max-width: 1180px) {
+    .menu-btn { display: inline-flex; }
+    nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 8px 24px 24px; max-height: calc(100vh - 80px); overflow-y: auto; }
+    nav.open { display: flex; }
+    .nav { flex-direction: column; }
+    .nav > li { flex-wrap: wrap; border-bottom: 1px solid #EEF0EA; }
+    .nav > li > a { flex: 1; font-size: 17px; }
+    .sub-toggle { width: 48px; height: 48px; }
+    .sub-toggle[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+    .mega, .has-menu:hover .mega, .has-menu:focus-within .mega { position: static; display: none; box-shadow: none; border: 0; padding: 0 0 8px 12px; width: 100%; }
+    .has-menu.open .mega { display: block; }
+    .quote-btn { margin-top: 16px; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('main-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav!.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll<HTMLButtonElement>('.sub-toggle').forEach((t) => {
+    t.addEventListener('click', () => {
+      const li = t.closest('li')!;
+      const open = li.classList.toggle('open');
+      t.setAttribute('aria-expanded', String(open));
+    });
+  });
+</script>

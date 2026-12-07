@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import Photo from '../../components/Photo.astro';
+import { categories } from '../../data/catalog';
+import { products, productsIn } from '../../lib/products';
+---
+<Base title="Organic dried fruit, powders, canned fruit and coconut water" description="Certified organic dried fruit, fruit powders, canned fruit and king coconut water from Sri Lanka. Browse the full range and request a quote.">
+  <Banner title="Our organic products" intro="Certified organic tropical fruit from Sri Lanka, in four product lines. Every product is available in bulk, retail or private label packs." crumbs={[{ href: '/products/', label: 'Products' }]} />
+  <section class="section tight">
+    <div class="wrap grid">
+      {categories.map((c) => (
+        <a href={`/products/${c.slug}/`} class="card">
+          <Photo src={c.image} alt={c.name} hint={c.photoHint} height={170} />
+          <div class="card-body"><h3>{c.name}</h3><p>{c.short}</p><span class="link">{productsIn(c.slug).length} products →</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Full catalogue</span><h2>All {products.length} products</h2></div>
+      <ProductGrid items={products} search />
+    </div>
+  </section>
+  <CtaBanner />
+</Base>

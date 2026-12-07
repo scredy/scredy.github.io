@@ -1,0 +1,102 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Banner from '../../../components/Banner.astro';
+import Photo from '../../../components/Photo.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { products, productUrl, TBC, type Product } from '../../../lib/products';
+import { categoryBySlug } from '../../../data/catalog';
+import { site, waLink } from '../../../config';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { category: p.category, slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const cat = categoryBySlug(p.category)!;
+const specs: [string, string][] = [
+  ['Cut or form', p.cut],
+  ['Size', p.size],
+  ['Moisture', p.moisture],
+  ['Shelf life', p.shelf_life],
+  ['Packaging options', p.packaging],
+  ['Minimum order', p.moq],
+  ['Certifications', p.certifications],
+];
+const related = products
+  .filter((x) => x.slug !== p.slug && (x.fruit === p.fruit || x.category === p.category))
+  .sort((a, b) => Number(b.fruit === p.fruit) - Number(a.fruit === p.fruit))
+  .slice(0, 3);
+const url = new URL(productUrl(p), site.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  description: p.short,
+  category: cat.name,
+  url,
+  brand: { '@type': 'Brand', name: site.name },
+  manufacturer: { '@type': 'Organization', name: site.legalName },
+  countryOfOrigin: site.address.country,
+  ...(p.image ? { image: new URL(p.image, site.url).href } : {}),
+};
+---
+<Base title={`${p.name} supplier, Sri Lanka`} description={`${p.short} Bulk and private label supply from Mico Ceylon Organics, Sri Lanka.`} schema={schema} image={p.image || undefined}>
+  <Banner title={p.name} crumbs={[{ href: '/products/', label: 'Products' }, { href: `/products/${cat.slug}/`, label: cat.name }, { href: productUrl(p), label: p.name }]} />
+
+  <section class="section">
+    <div class="wrap split" style="align-items:flex-start">
+      <div class="stack" style="gap:14px">
+        <Photo src={p.image} alt={p.name} hint={`${p.name}, main photo`} height={420} eager />
+        <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+          <Photo alt={`${p.name}, close-up`} hint="Close-up" height={110} />
+          <Photo alt={`${p.name}, packaging`} hint="Packaging" height={110} />
+          <Photo alt={`${p.name}, production`} hint="Production" height={110} />
+        </div>
+      </div>
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow">{cat.name}</span>
+        <p style="font-size:19px">{p.short}</p>
+        <div class="table-box">
+          <table>
+            <caption class="sr-cap">Product specification</caption>
+            <tbody>
+              {specs.map(([k, v]) => (
+                <tr><th scope="row">{k}</th><td>{v ? v : <span class="tbc">{TBC}</span>}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="row">
+          <a href="#quote" class="btn btn-accent">Request a quote for this product</a>
+          {p.spec_pdf
+            ? <a href={p.spec_pdf} class="btn btn-line" download><Icon name="download" size={20} />Spec sheet (PDF)</a>
+            : <span class="btn btn-line" aria-disabled="true"><Icon name="download" size={20} />Spec sheet coming soon</span>}
+        </div>
+        <a href={waLink(`Hello Mico, I would like a quote for ${p.name}.`)} class="link" rel="noopener">Ask about this product on WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="quote">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Request a quote</span><h2>Get a quote for {p.name.replace(/^Organic /, 'organic ')}</h2><p class="muted">Tell us the volume and packaging you need. We reply within one business day.</p></div>
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px">
+        <QuoteForm product={p.name} />
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><span class="eyebrow">Related products</span><h2>You may also need</h2></div>
+        <div class="grid">{related.map((r) => <ProductCard p={r} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .sr-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

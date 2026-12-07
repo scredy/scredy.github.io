@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+const blocks = [
+  { icon: 'leaf', t: 'Climate-smart agriculture', d: 'Organic farming practices that protect soil and adapt to a changing climate.' },
+  { icon: 'tree', t: 'Reforestation and agroforestry', d: 'Planting trees and growing fruit alongside forest cover.' },
+  { icon: 'water', t: 'Water conservation', d: 'Using water carefully on farms and in production.' },
+  { icon: 'recycle', t: 'Waste reduction and recycling', d: 'Reducing, reusing and recycling waste from fruit processing and packaging.' },
+  { icon: 'handshake', t: 'Fairtrade partnerships', d: 'Fair, long-term partnerships with the farmers who grow our fruit.' },
+  { icon: 'people', t: 'Women’s empowerment and inclusive workforce', d: 'Fair opportunities for women and an inclusive workplace.' },
+  { icon: 'school', t: 'Farmer training and rural development', d: 'Training farmers and supporting rural communities.' },
+];
+---
+<Base title="Sustainability and CSR" description="How Mico Ceylon Organics supports farmers, communities and the environment in Sri Lanka, in line with ESG standards and the UN Sustainable Development Goals.">
+  <Banner title="Sustainability and CSR" intro="Our work is aligned with ESG standards and the UN Sustainable Development Goals, from the farms we source from to the communities around our factory." crumbs={[{ href: '/sustainability/', label: 'Sustainability' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+        {blocks.map((b) => (
+          <div class="card"><div class="card-body" style="padding:28px;gap:12px"><span class="icon-tile"><Icon name={b.icon} /></span><h2 style="font-size:20px">{b.t}</h2><p>{b.d}</p><p class="hint">[Mico to add details of activities.]</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">In the community</span><h2>CSR activities</h2></div>
+      <div class="grid">
+        {['Farmer training day', 'Tree planting', 'Community project', 'Women’s group'].map((h) => <Photo alt={h} hint={h} height={220} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBanner />
+</Base>

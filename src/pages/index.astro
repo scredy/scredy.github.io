@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { categories, certifications, stats, whyMico, processSteps } from '../data/catalog';
+import { processVideoId } from '../config';
+const heroCerts = certifications.slice(0, 5);
+---
+<Base title="Certified organic tropical fruit from Sri Lanka" description="Certified organic producer and exporter of dried fruit, fruit powders, canned fruit and king coconut water from Sri Lanka. Bulk and private label supply.">
+
+  <!-- Hero -->
+  <section class="dark">
+    <div class="wrap split" style="padding-top:88px;padding-bottom:56px">
+      <div class="stack" style="gap:24px" data-hero>
+        <span class="eyebrow">Direct producer · Since 2015</span>
+        <h1>Certified organic tropical fruit from Sri Lanka</h1>
+        <p class="muted" style="font-size:20px;max-width:560px">Direct producer of dehydrated fruit, fruit powders, canned fruit and king coconut water for importers, distributors and food manufacturers.</p>
+        <div class="row">
+          <a href="/products/" class="btn btn-accent">Explore products</a>
+          <a href="/private-label/" class="btn btn-ghost">Private label</a>
+        </div>
+      </div>
+      <div data-parallax><Photo alt="Ripe tropical fruit, drying lines and the Mico factory floor" hint="Hero photo or short looping video: fruit, drying lines, factory" height={420} eager /></div>
+    </div>
+    <div class="wrap row" style="padding-bottom:40px">
+      <span style="font-size:14px;color:#B9CCBE;margin-right:8px">Certified by</span>
+      {heroCerts.map((c) => <a href="/certifications/" class="pill" style="text-decoration:none">{c.code}</a>)}
+    </div>
+  </section>
+
+  <!-- Key figures -->
+  <section class="section tight" aria-label="Key figures">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px">
+      {stats.map((s) => (
+        <div class="reveal" style="border-top:3px solid var(--green);padding-top:16px">
+          <div style="font-family:var(--font-head);font-size:40px;font-weight:700;color:var(--green);line-height:1.1" data-count={s.count} data-suffix={s.suffix}>{s.big}</div>
+          <div class="muted">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Our story -->
+  <section class="section" style="padding-top:24px">
+    <div class="wrap split">
+      <div class="stack reveal" style="gap:18px">
+        <span class="eyebrow">Our story</span>
+        <h2>From smallholder farms in Gampaha to food makers worldwide</h2>
+        <p class="muted">Mico Ceylon Organics was founded in 2015 to bring Sri Lanka's organic tropical fruit to global buyers. We work directly with local organic farmers, process fruit in our own facility and export under certified organic standards.</p>
+        <p class="muted">Our vision is to become one of the leading and most recognised organic food exporters in South Asia, empowering local organic farmers and the rural economy.</p>
+        <a href="/about/" class="btn btn-green" style="align-self:flex-start">Read more about us</a>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+        <Photo alt="Farmer with organic pineapples" hint="Farmer with pineapples" height={434} class="tall" />
+        <div class="stack" style="gap:14px">
+          <Photo alt="Organic banana harvest" hint="Banana harvest" height={210} />
+          <Photo alt="Mico production line" hint="Production line" height={210} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product categories -->
+  <section class="section soft">
+    <div class="wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:32px">
+        <div class="stack" style="gap:8px"><span class="eyebrow">Product range</span><h2>Four organic product lines</h2></div>
+        <a href="/products/" class="link">View full catalogue →</a>
+      </div>
+      <div class="grid">
+        {categories.map((c) => (
+          <a href={`/products/${c.slug}/`} class="card reveal">
+            <Photo src={c.image} alt={c.name} hint={c.photoHint} height={200} />
+            <div class="card-body"><h3>{c.name}</h3><p>{c.short}</p><span class="link">View products →</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose Mico -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Why choose Mico</span><h2>Why global buyers choose Mico</h2></div>
+      <div class="grid five">
+        {whyMico.map((w) => (
+          <div class="stack reveal" style="gap:10px">
+            <span class="icon-tile"><Icon name={w.icon} /></span>
+            <h3 style="font-size:18px">{w.title}</h3>
+            <p class="muted" style="font-size:15px">{w.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Private label -->
+  <section class="section dark">
+    <div class="wrap split">
+      <div class="stack" style="gap:18px">
+        <span class="eyebrow">Private label</span>
+        <h2>Your brand, our certified organic fruit</h2>
+        <p class="muted">We produce and pack under your label, from bulk cartons to retail-ready packs.</p>
+        <ul class="ticks">
+          <li>Bulk, retail and custom packaging</li>
+          <li>Your artwork, with a sample for approval before production</li>
+          <li>Export documents with every shipment</li>
+          <li>Certified organic for EU, US and other markets</li>
+        </ul>
+        <a href="/private-label/" class="btn btn-accent" style="align-self:flex-start">Explore private label</a>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+        <Photo alt="Plain product pouch without a label" hint="Plain pouch, no label" height={300} />
+        <Photo alt="The same pouch with a buyer's private label" hint="Same pouch with buyer's label" height={300} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head center"><span class="eyebrow">Certifications</span><h2>Audited, certified, export-ready</h2></div>
+      <div class="badges">
+        {certifications.map((c) => (
+          <a href={c.pdf || '/certifications/'} class="badge reveal">{c.code}<small>{c.pdf ? 'PDF ↓' : 'Details'}</small></a>
+        ))}
+      </div>
+      <div style="text-align:center;margin-top:32px"><a href="/certifications/" class="btn btn-line">View all certifications</a></div>
+    </div>
+  </section>
+
+  <!-- Production process -->
+  <section class="section soft">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Production process</span><h2>From farm gate to export container</h2></div>
+      <div class="split">
+        {processVideoId
+          ? <div style="aspect-ratio:16/9;border-radius:16px;overflow:hidden"><iframe src={`https://www.youtube-nocookie.com/embed/${processVideoId}`} title="Mico production process video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>
+          : <div class="ph" style="height:320px;flex-direction:column;justify-content:center;align-items:center;gap:12px" role="img" aria-label="Production process video placeholder"><span style="width:72px;height:72px;border-radius:36px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center"><Icon name="play" size={28} /></span>Process video</div>}
+        <ol class="steps">
+          {processSteps.map((s) => <li><div><strong>{s.title}</strong><span>{s.body}</span></div></li>)}
+        </ol>
+      </div>
+      <div style="margin-top:28px"><a href="/about/process/" class="link">See our full process and capacity →</a></div>
+    </div>
+  </section>
+
+  <!-- Purpose -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Our purpose</span><h2>Good for buyers, farmers and the land</h2></div>
+      <div class="grid">
+        <a href="/about/supply-chain/" class="card reveal"><Photo alt="Visit to a partner farm" hint="Farm visit" height={180} /><div class="card-body"><h3>Traceable supply chain</h3><p>How we source from local organic smallholder farmers.</p></div></a>
+        <a href="/sustainability/" class="card reveal"><Photo alt="Community CSR activity" hint="CSR activity" height={180} /><div class="card-body"><h3>Sustainability and CSR</h3><p>Farmer training, water care, waste reduction and more.</p></div></a>
+        <a href="/certifications/" class="card reveal"><Photo alt="Certificates and awards" hint="Certificates or award event" height={180} /><div class="card-body"><h3>Certifications and awards</h3><p>The standards we are audited against.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</Base>
+
+<style>
+  @media (max-width: 520px) { :global(.tall) { height: 220px !important; } }
+</style>

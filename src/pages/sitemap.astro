@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import { categories } from '../data/catalog';
+import { productsIn, productUrl } from '../lib/products';
+const pages = [
+  ['/', 'Home'], ['/about/', 'About us'], ['/about/process/', 'Our process and capacity'], ['/about/supply-chain/', 'Supply chain and farmers'], ['/about/gallery/', 'Gallery'],
+  ['/certifications/', 'Certifications'], ['/products/', 'Products'], ['/private-label/', 'Private label'], ['/sustainability/', 'Sustainability and CSR'],
+  ['/blog/', 'Blog and news'], ['/contact/', 'Contact'], ['/privacy-policy/', 'Privacy policy'],
+];
+---
+<Base title="Sitemap" description="All pages and products on the Mico Ceylon Organics website.">
+  <Banner title="Sitemap" crumbs={[{ href: '/sitemap/', label: 'Sitemap' }]} />
+  <section class="section">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px">
+      <div class="stack" style="gap:6px"><h2 style="font-size:20px">Pages</h2>{pages.map(([h, l]) => <a href={h}>{l}</a>)}</div>
+      {categories.map((c) => (
+        <div class="stack" style="gap:6px"><h2 style="font-size:20px"><a href={`/products/${c.slug}/`}>{c.name}</a></h2>{productsIn(c.slug).map((p) => <a href={productUrl(p)}>{p.name}</a>)}</div>
+      ))}
+    </div>
+  </section>
+</Base>

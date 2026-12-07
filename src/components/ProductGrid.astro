@@ -1,0 +1,65 @@
+---
+// Product grid with search and filters by fruit and by form.
+import ProductCard from './ProductCard.astro';
+import Icon from './Icon.astro';
+import type { Product } from '../lib/products';
+interface Props { items: Product[]; search?: boolean }
+const { items, search = false } = Astro.props;
+const fruits = [...new Set(items.map((p) => p.fruit))];
+const forms = [...new Set(items.map((p) => p.form))];
+---
+<div class="pg">
+  {search && (
+    <div class="field" style="max-width:520px;margin-bottom:20px">
+      <label for="pg-search">Search products</label>
+      <div style="position:relative">
+        <input id="pg-search" type="search" placeholder="e.g. banana, powder, coconut" style="width:100%;padding-left:44px" />
+        <span style="position:absolute;left:14px;top:12px;color:var(--ink-3)"><Icon name="search" size={22} /></span>
+      </div>
+    </div>
+  )}
+  {fruits.length > 1 && (
+    <div class="filters" role="group" aria-label="Filter by fruit">
+      <button class="chip" data-key="fruit" data-val="" aria-pressed="true">All fruit</button>
+      {fruits.map((f) => <button class="chip" data-key="fruit" data-val={f} aria-pressed="false">{f}</button>)}
+    </div>
+  )}
+  {forms.length > 1 && (
+    <div class="filters" role="group" aria-label="Filter by form">
+      <button class="chip" data-key="form" data-val="" aria-pressed="true">All forms</button>
+      {forms.map((f) => <button class="chip" data-key="form" data-val={f} aria-pressed="false">{f}</button>)}
+    </div>
+  )}
+  <p class="hint pg-count" role="status" aria-live="polite">{items.length} products</p>
+  <div class="grid" style="margin-top:12px">
+    {items.map((p) => <ProductCard p={p} />)}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pg').forEach((root) => {
+    const state: Record<string, string> = { fruit: '', form: '' };
+    const cards = [...root.querySelectorAll<HTMLElement>('.product-card')];
+    const count = root.querySelector('.pg-count')!;
+    const search = root.querySelector<HTMLInputElement>('#pg-search');
+    const apply = () => {
+      const q = (search?.value ?? '').trim().toLowerCase();
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (!state.fruit || c.dataset.fruit === state.fruit) && (!state.form || c.dataset.form === state.form) && (!q || c.textContent!.toLowerCase().includes(q));
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      count.textContent = n === 1 ? '1 product' : `${n} products`;
+    };
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => {
+      b.addEventListener('click', () => {
+        const key = b.dataset.key!;
+        state[key] = b.dataset.val!;
+        root.querySelectorAll<HTMLButtonElement>(`.chip[data-key="${key}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        apply();
+      });
+    });
+    search?.addEventListener('input', apply);
+  });
+</script>

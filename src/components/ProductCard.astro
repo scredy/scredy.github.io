@@ -1,0 +1,17 @@
+---
+import Photo from './Photo.astro';
+import { productUrl, type Product } from '../lib/products';
+interface Props { p: Product }
+const { p } = Astro.props;
+---
+<article class="card product-card" data-fruit={p.fruit} data-form={p.form}>
+  <a href={productUrl(p)} tabindex="-1" aria-hidden="true"><Photo src={p.image} alt={p.name} hint={p.name} height={200} /></a>
+  <div class="card-body">
+    <h3 style="font-size:18px"><a href={productUrl(p)} style="text-decoration:none">{p.name}</a></h3>
+    <p>{p.short}</p>
+    <div class="row" style="margin-top:6px">
+      <a href={`${productUrl(p)}#quote`} class="btn btn-accent" style="min-height:44px;font-size:15px">Request quote</a>
+      <a href={productUrl(p)} class="link">Details</a>
+    </div>
+  </div>
+</article>

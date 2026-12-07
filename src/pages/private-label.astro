@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Photo from '../components/Photo.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+const steps = [
+  { t: 'Choose your product', d: 'Pick from our dried fruit, powders, canned fruit or king coconut water.' },
+  { t: 'Choose your packaging', d: 'Bulk, retail-ready or custom packs in the size you need.' },
+  { t: 'Send your artwork', d: 'Share your label design. We check it fits the pack and export rules.' },
+  { t: 'Approve a sample', d: 'We send a sample in your packaging for approval before production.' },
+  { t: 'Production', d: 'Your order is produced and packed in our certified facility.' },
+  { t: 'Export documents', d: 'We prepare the documents your shipment needs to clear customs.' },
+];
+---
+<Base title="Private label organic dried fruit, powders and canned fruit" description="Launch your own brand of certified organic dried fruit, fruit powders, canned fruit or king coconut water with Mico Ceylon Organics' private label service.">
+  <Banner title="Private label and packaging" intro="Your brand, our certified organic fruit. We produce and pack for importers, retailers and food brands under their own label." crumbs={[{ href: '/private-label/', label: 'Private label' }]}>
+    <div class="row" style="margin-top:24px"><a href="#pl-form" class="btn btn-accent">Start a private label enquiry</a></div>
+  </Banner>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How it works</span><h2>Six simple steps</h2></div>
+      <ol class="steps pl-steps">
+        {steps.map((s) => <li><div><strong>{s.t}</strong><span>{s.d}</span></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Packaging options</span><h2>Bulk, retail or custom</h2></div>
+      <div class="grid">
+        <div class="card"><Photo alt="Bulk cartons of dried fruit" hint="Bulk cartons" height={220} /><div class="card-body"><h3>Bulk</h3><p>Cartons and bags for food manufacturers and repackers.</p></div></div>
+        <div class="card"><Photo alt="Retail pouches and jars" hint="Retail pouches and jars" height={220} /><div class="card-body"><h3>Retail</h3><p>Ready-to-sell pouches, jars, cans and bottles.</p></div></div>
+        <div class="card"><Photo alt="Custom branded packaging" hint="Custom branded packs" height={220} /><div class="card-body"><h3>Custom</h3><p>Your own pack format and artwork.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pl-form">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Private label enquiry</span><h2>Tell us about your brand</h2><p class="muted">Share the products, pack sizes and volumes you have in mind. We reply within one business day.</p></div>
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px">
+        <QuoteForm id="pl" kind="private-label" subject="Private label enquiry" />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .pl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+</style>

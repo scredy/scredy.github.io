@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import Photo from '../../components/Photo.astro';
+import { posts, categoriesOfPosts, fmtDate } from '../../lib/posts';
+---
+<Base title="Blog and news" description="News from Mico Ceylon Organics and guides for buyers of organic dried fruit, fruit powders and canned fruit from Sri Lanka.">
+  <Banner title="Blog and news" intro="Company news and practical guides for buyers of organic fruit ingredients." crumbs={[{ href: '/blog/', label: 'Blog' }]} />
+  <section class="section">
+    <div class="wrap">
+      {categoriesOfPosts.length > 0 && <p class="hint" style="margin-bottom:20px">Categories: {categoriesOfPosts.join(' · ')}</p>}
+      <div class="grid">
+        {posts.map((p) => (
+          <a href={`/blog/${p.slug}/`} class="card">
+            <Photo src={p.image} alt={p.title} hint="Article image" height={190} />
+            <div class="card-body"><span class="eyebrow" style="font-size:12px">{p.category} · {fmtDate(p.date)}</span><h2 style="font-size:20px">{p.title}</h2><p>{p.description}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

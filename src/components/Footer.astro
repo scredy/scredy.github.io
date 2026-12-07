@@ -1,0 +1,52 @@
+---
+import { site, waLink } from '../config';
+import { categories } from '../data/catalog';
+const year = new Date().getFullYear();
+const socials = Object.entries(site.social).filter(([, url]) => url);
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="stack" style="gap:12px">
+      <strong class="f-brand">{site.name}</strong>
+      <p>Sri Lankan producer and exporter of certified organic dehydrated fruit, fruit powders, canned fruit and king coconut water. {site.tagline}.</p>
+      {socials.length > 0 && (
+        <div class="row">{socials.map(([name, url]) => <a href={url} rel="noopener" style="text-transform:capitalize">{name}</a>)}</div>
+      )}
+    </div>
+    <div class="col">
+      <strong>Company</strong>
+      <a href="/about/">About us</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="/private-label/">Private label</a>
+      <a href="/sustainability/">Sustainability and CSR</a>
+      <a href="/blog/">Blog and news</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <div class="col">
+      <strong>Products</strong>
+      {categories.map((c) => <a href={`/products/${c.slug}/`}>{c.name}</a>)}
+    </div>
+    <div class="col">
+      <strong>Contact</strong>
+      <span>{site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}</span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {site.phones.map((p) => <a href={p.href}>{p.label}</a>)}
+      <a href={waLink()} rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© {year} {site.legalName}</span>
+    <span class="row" style="gap:20px"><a href="/privacy-policy/">Privacy policy</a><a href="/sitemap/">Sitemap</a></span>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--footer); color: #C9D6CC; font-size: 15px; margin-top: 0; }
+  .footer-grid { padding-top: 64px; padding-bottom: 32px; display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .f-brand { font-family: var(--font-head); color: var(--white); font-size: 19px; }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .col strong { color: var(--white); }
+  .col a, .footer-base a, .site-footer .row a { text-decoration: none; }
+  .col a:hover, .footer-base a:hover { color: var(--white); text-decoration: underline; }
+  .footer-base { border-top: 1px solid #263A2D; padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 14px; }
+</style>

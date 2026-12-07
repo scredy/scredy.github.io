@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import Photo from '../../components/Photo.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+---
+<Base title="Supply chain and farmers" description="Mico Ceylon Organics sources certified organic fruit from a network of local Sri Lankan smallholder farmers, for a traceable and reliable supply chain.">
+  <Banner title="Supply chain and farmers" intro="A sustainable network of local organic smallholder farmers, supplying fruit we can trace from farm to finished product." crumbs={[{ href: '/about/', label: 'About us' }, { href: '/about/supply-chain/', label: 'Supply chain and farmers' }]} />
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack" style="gap:16px">
+        <span class="eyebrow">Our farmers</span>
+        <h2>Working directly with smallholders</h2>
+        <p class="muted">We source directly from local organic farmers, which gives buyers long-term supply reliability and gives farmers a stable market for their harvest.</p>
+        <p class="hint">[Mico to add: number of farmers, regions, how fruit is traced, and farmer support programmes.]</p>
+      </div>
+      <Photo alt="Smallholder farmer in an organic orchard" hint="Farmer in orchard" height={380} />
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Logistics</span><h2>Delivery and logistics partners</h2></div>
+      <p class="hint">[Mico to add: local and international logistics partners, ports used and typical shipping times.]</p>
+    </div>
+  </section>
+  <CtaBanner />
+</Base>

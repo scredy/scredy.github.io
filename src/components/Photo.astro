@@ -1,0 +1,9 @@
+---
+// Shows the real photo when `src` is set, otherwise a labelled placeholder
+// telling Mico which shot belongs here.
+interface Props { src?: string; alt: string; hint?: string; height?: number; class?: string; eager?: boolean }
+const { src, alt, hint, height = 220, class: cls = '', eager = false } = Astro.props;
+---
+{src
+  ? <img src={src} alt={alt} class={`photo ${cls}`} style={`height:${height}px`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  : <div class={`ph ${cls}`} style={`height:${height}px`} role="img" aria-label={alt}>Photo: {hint ?? alt}</div>}

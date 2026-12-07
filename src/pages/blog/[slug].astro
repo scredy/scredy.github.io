@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { posts, fmtDate } from '../../lib/posts';
+import { site } from '../../config';
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = p;
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, publisher: { '@type': 'Organization', name: site.legalName } };
+---
+<Base title={p.title} description={p.description} schema={schema}>
+  <Banner title={p.title} intro={`${p.category} · ${fmtDate(p.date)}`} crumbs={[{ href: '/blog/', label: 'Blog' }, { href: `/blog/${p.slug}/`, label: p.title }]} />
+  <article class="section">
+    <div class="wrap prose"><Content /></div>
+  </article>
+  <CtaBanner />
+</Base>
+<style>
+  .prose { max-width: 760px; }
+  .prose :global(h2) { font-size: 28px; margin: 36px 0 12px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; color: var(--ink-2); }
+  .prose :global(code) { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: .92em; }
+</style>

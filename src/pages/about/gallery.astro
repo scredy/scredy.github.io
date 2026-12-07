@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+// Add photos to /public/images/gallery/ and list them here.
+const photos: { src: string; alt: string }[] = [];
+const placeholders = ['Organic farm', 'Fresh fruit arriving', 'Cutting line', 'Drying', 'Quality check', 'Packing', 'Finished products', 'Container loading'];
+---
+<Base title="Gallery: farms, fruit and factory" description="Photos of Mico Ceylon Organics' partner farms, fresh fruit, production facility and finished organic products in Sri Lanka.">
+  <Banner title="Gallery" intro="Our farms, fruit, factory and finished products." crumbs={[{ href: '/about/', label: 'About us' }, { href: '/about/gallery/', label: 'Gallery' }]} />
+  <section class="section">
+    <div class="wrap gallery">
+      {photos.length
+        ? photos.map((p) => <button class="g-item" data-src={p.src} data-alt={p.alt}><img src={p.src} alt={p.alt} loading="lazy" /></button>)
+        : placeholders.map((h) => <div class="ph" style="height:240px" role="img" aria-label={h}>Photo: {h}</div>)}
+    </div>
+  </section>
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <img alt="" />
+    <form method="dialog"><button class="btn btn-accent">Close</button></form>
+  </dialog>
+</Base>
+<style>
+  .gallery { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .g-item { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px; overflow: hidden; }
+  .g-item img { width: 100%; height: 240px; object-fit: cover; }
+  .lightbox { border: 0; padding: 16px; border-radius: 16px; max-width: 92vw; background: #111; }
+  .lightbox::backdrop { background: rgba(0,0,0,.75); }
+  .lightbox img { max-height: 80vh; max-width: 88vw; margin-bottom: 12px; }
+</style>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('.lightbox');
+  document.querySelectorAll<HTMLButtonElement>('.g-item').forEach((b) => b.addEventListener('click', () => {
+    const img = dlg!.querySelector('img')!;
+    img.src = b.dataset.src!; img.alt = b.dataset.alt!;
+    dlg!.showModal();
+  }));
+</script>

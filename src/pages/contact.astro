@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site, waLink } from '../config';
+const addr = `${site.address.street}, ${site.address.city} ${site.address.postalCode}, ${site.address.country}`;
+const mapQ = encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.country}`);
+---
+<Base title="Contact us and request a quote" description="Contact Mico Ceylon Organics for quotes on organic dried fruit, fruit powders, canned fruit and king coconut water. Email, phone, WhatsApp and enquiry form.">
+  <Banner title="Contact us" intro="Request a quote or ask a question. We reply within one business day." crumbs={[{ href: '/contact/', label: 'Contact' }]} />
+  <section class="section" id="quote">
+    <div class="wrap split" style="align-items:flex-start">
+      <div style="flex:2 1 520px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px" class="stack">
+        <h2 style="font-size:28px">Request a quote</h2>
+        <QuoteForm id="contact" subject="Quote request from contact page" />
+      </div>
+      <div class="stack" style="flex:1 1 300px;gap:22px">
+        <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="icon-tile"><Icon name="pin" /></span><div><strong>Address</strong><p class="muted">{addr}</p></div></div>
+        <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="icon-tile"><Icon name="mail" /></span><div><strong>Email</strong><p><a href={`mailto:${site.email}`}>{site.email}</a></p></div></div>
+        <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="icon-tile"><Icon name="phone" /></span><div><strong>Phone</strong>{site.phones.map((p) => <p><a href={p.href}>{p.label}</a></p>)}</div></div>
+        <a href={waLink('Hello Mico, I would like a quote.')} class="btn" style="background:#1F7A4D;color:#fff;align-self:flex-start" rel="noopener"><Icon name="whatsapp" size={22} />Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <iframe title="Map showing Mico Ceylon Organics in Gampaha, Sri Lanka" src={`https://www.google.com/maps?q=${mapQ}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:420px;border:0;border-radius:16px"></iframe>
+    </div>
+  </section>
+</Base>

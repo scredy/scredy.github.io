@@ -1,0 +1,75 @@
+---
+// Quote / enquiry form. Sends to info@micoceylonorganics.lk through Web3Forms
+// once forms.accessKey is set in src/config.ts.
+import { forms, site } from '../config';
+interface Props { product?: string; subject?: string; id?: string; kind?: 'quote' | 'private-label' | 'contact' }
+const { product = '', subject = 'Website enquiry', id = 'quote', kind = 'quote' } = Astro.props;
+const connected = Boolean(forms.accessKey);
+---
+<form class="form quote-form" action={forms.endpoint} method="POST" id={`${id}-form`} data-connected={connected ? 'yes' : 'no'}>
+  <input type="hidden" name="access_key" value={forms.accessKey} />
+  <input type="hidden" name="subject" value={product ? `Quote request: ${product}` : subject} />
+  <input type="hidden" name="from_name" value={`${site.name} website`} />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="field"><label for={`${id}-name`}>Your name</label><input id={`${id}-name`} name="name" autocomplete="name" required /></div>
+  <div class="field"><label for={`${id}-company`}>Company</label><input id={`${id}-company`} name="company" autocomplete="organization" required /></div>
+  <div class="field"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
+  <div class="field"><label for={`${id}-phone`}>Phone or WhatsApp</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" /></div>
+  <div class="field"><label for={`${id}-country`}>Country</label><input id={`${id}-country`} name="country" autocomplete="country-name" required /></div>
+  {kind !== 'contact' && (
+    <div class="field"><label for={`${id}-product`}>Product</label><input id={`${id}-product`} name="product" value={product} placeholder="e.g. Organic dried banana coins" /></div>
+  )}
+  {kind !== 'contact' && (
+    <div class="field"><label for={`${id}-qty`}>Quantity needed</label><input id={`${id}-qty`} name="quantity" placeholder="e.g. 2 MT per month" /></div>
+  )}
+  {kind !== 'contact' && (
+    <div class="field">
+      <label for={`${id}-pack`}>Packaging</label>
+      <select id={`${id}-pack`} name="packaging">
+        <option value="">Choose one</option>
+        <option>Bulk</option>
+        <option>Retail</option>
+        <option>Private label</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+  )}
+  <div class="field full"><label for={`${id}-msg`}>{kind === 'private-label' ? 'Tell us about your brand and packaging' : 'Message'}</label><textarea id={`${id}-msg`} name="message" required></textarea></div>
+  <div class="full stack" style="gap:10px">
+    <div class="row">
+      <button class="btn btn-accent" type="submit">{kind === 'contact' ? 'Send message' : 'Request a quote'}</button>
+      <span class="hint">We reply within one business day.</span>
+    </div>
+    <div class="form-status" role="status" aria-live="polite"></div>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.quote-form').forEach((form) => {
+    const status = form.querySelector<HTMLDivElement>('.form-status')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.dataset.connected !== 'yes') {
+        status.innerHTML = '<p class="notice">The form is not connected yet. Please email <a href="mailto:info@micoceylonorganics.lk">info@micoceylonorganics.lk</a> or use WhatsApp.</p>';
+        return;
+      }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error();
+        form.reset();
+        status.innerHTML = '<p class="notice ok">Thank you. Your enquiry has been sent and we will reply within one business day.</p>';
+      } catch {
+        status.innerHTML = '<p class="notice">Sorry, the form could not be sent. Please email <a href="mailto:info@micoceylonorganics.lk">info@micoceylonorganics.lk</a>.</p>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    });
+  });
+</script>

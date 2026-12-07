@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import { site } from '../config';
+---
+<Base title="Privacy policy" description="How Mico Ceylon Organics collects, uses and protects personal information submitted through this website.">
+  <Banner title="Privacy policy" crumbs={[{ href: '/privacy-policy/', label: 'Privacy policy' }]} />
+  <section class="section">
+    <div class="wrap stack" style="max-width:760px;gap:14px">
+      <p class="notice">Template text. Please have this policy reviewed by a legal adviser before launch.</p>
+      <h2 style="font-size:24px;margin-top:16px">What we collect</h2>
+      <p class="muted">When you send an enquiry, we collect the details you enter: your name, company, email, phone number, country and message.</p>
+      <h2 style="font-size:24px;margin-top:16px">How we use it</h2>
+      <p class="muted">We use these details only to reply to your enquiry and to prepare quotes. We do not sell your information.</p>
+      <h2 style="font-size:24px;margin-top:16px">Cookies and analytics</h2>
+      <p class="muted">If you accept cookies, we use Google Analytics to understand how visitors use the site. If you decline, analytics is not loaded.</p>
+      <h2 style="font-size:24px;margin-top:16px">Contact</h2>
+      <p class="muted">For any privacy question, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
