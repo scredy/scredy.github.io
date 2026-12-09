@@ -31,6 +31,23 @@ export const site = {
   },
 };
 
+// ─── Demo mode ───────────────────────────────────────────────
+// While true, a slim notice tells visitors this is a preview, and the
+// forms show a "demo" confirmation instead of sending. Every invented
+// value is listed in DEMO-CONTENT.md and tagged `// DEMO` in the code.
+// Set to false only after Mico has confirmed or replaced that content.
+export const demo = {
+  enabled: true,
+  notice: 'Preview site. Some figures, certificates and photos are sample content until Mico confirms them.',
+};
+
+// Logo concept in use (1–6, see public/images/brand/). Swap the number to change it everywhere.
+const logoConcept = 1;
+export const brand = {
+  logo: `/images/brand/logo-${logoConcept}.png`,
+  logoWhite: `/images/brand/logo-${logoConcept}-white.png`,
+};
+
 // Forms are sent by Web3Forms (free plan available): https://web3forms.com
 // 1. Create an access key for info@micoceylonorganics.lk on that site.
 // 2. Paste it below. Until then, forms show a "not connected yet" notice.

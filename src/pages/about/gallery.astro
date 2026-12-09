@@ -2,7 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import Banner from '../../components/Banner.astro';
 // Add photos to /public/images/gallery/ and list them here.
-const photos: { src: string; alt: string }[] = [];
+// DEMO: these come from Mico's packaging concept renders. Replace with real farm and factory photos.
+const photos: { src: string; alt: string }[] = [
+  { src: '/images/scenes/hero-banana.webp', alt: 'Dried banana range' },
+  { src: '/images/scenes/range-mango.webp', alt: 'Dried mango range' },
+  { src: '/images/scenes/fresh-papaya.webp', alt: 'Fresh papaya and dried papaya strips' },
+  { src: '/images/scenes/range-jackfruit.webp', alt: 'Dried jackfruit range' },
+  { src: '/images/scenes/banana-blossom.webp', alt: 'Dried banana blossom' },
+  { src: '/images/scenes/young-jackfruit.webp', alt: 'Dried young jackfruit' },
+  { src: '/images/scenes/banana-coins-bowl.webp', alt: 'Banana coins in a bowl' },
+  { src: '/images/scenes/mango-cheek.webp', alt: 'Cut fresh mango' },
+  { src: '/images/scenes/group-powders.webp', alt: 'Fruit powders' },
+  { src: '/images/scenes/group-canned.webp', alt: 'Fruit in natural juice' },
+  { src: '/images/scenes/group-coconut.webp', alt: 'King coconut water' },
+  { src: '/images/scenes/range-papaya.webp', alt: 'Dried papaya range' },
+];
 const placeholders = ['Organic farm', 'Fresh fruit arriving', 'Cutting line', 'Drying', 'Quality check', 'Packing', 'Finished products', 'Container loading'];
 ---
 <Base title="Gallery: farms, fruit and factory" description="Photos of Mico Ceylon Organics' partner farms, fresh fruit, production facility and finished organic products in Sri Lanka.">

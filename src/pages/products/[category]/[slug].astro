@@ -6,7 +6,7 @@ import QuoteForm from '../../../components/QuoteForm.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Icon from '../../../components/Icon.astro';
 import { products, productUrl, TBC, type Product } from '../../../lib/products';
-import { categoryBySlug } from '../../../data/catalog';
+import { categoryBySlug, fruitPhotos } from '../../../data/catalog';
 import { site, waLink } from '../../../config';
 
 export function getStaticPaths() {
@@ -49,9 +49,7 @@ const schema = {
       <div class="stack" style="gap:14px">
         <Photo src={p.image} alt={p.name} hint={`${p.name}, main photo`} height={420} eager />
         <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-          <Photo alt={`${p.name}, close-up`} hint="Close-up" height={110} />
-          <Photo alt={`${p.name}, packaging`} hint="Packaging" height={110} />
-          <Photo alt={`${p.name}, production`} hint="Production" height={110} />
+          {(fruitPhotos[p.fruit] ?? fruitPhotos.Mango).map((f) => <Photo src={f.src} alt={f.alt} height={110} />)}
         </div>
       </div>
       <div class="stack" style="gap:20px">

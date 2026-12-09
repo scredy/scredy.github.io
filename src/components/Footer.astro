@@ -1,5 +1,5 @@
 ---
-import { site, waLink } from '../config';
+import { site, waLink, brand } from '../config';
 import { categories } from '../data/catalog';
 const year = new Date().getFullYear();
 const socials = Object.entries(site.social).filter(([, url]) => url);
@@ -7,7 +7,7 @@ const socials = Object.entries(site.social).filter(([, url]) => url);
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="stack" style="gap:12px">
-      <strong class="f-brand">{site.name}</strong>
+      <img src={brand.logoWhite} alt={site.name} width="110" height="90" class="f-logo" />
       <p>Sri Lankan producer and exporter of certified organic dehydrated fruit, fruit powders, canned fruit and king coconut water. {site.tagline}.</p>
       {socials.length > 0 && (
         <div class="row">{socials.map(([name, url]) => <a href={url} rel="noopener" style="text-transform:capitalize">{name}</a>)}</div>
@@ -43,6 +43,7 @@ const socials = Object.entries(site.social).filter(([, url]) => url);
 <style>
   .site-footer { background: var(--footer); color: #C9D6CC; font-size: 15px; margin-top: 0; }
   .footer-grid { padding-top: 64px; padding-bottom: 32px; display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .f-logo { height: 90px; width: auto; align-self: flex-start; }
   .f-brand { font-family: var(--font-head); color: var(--white); font-size: 19px; }
   .col { display: flex; flex-direction: column; gap: 8px; }
   .col strong { color: var(--white); }

@@ -6,7 +6,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 import { certifications } from '../data/catalog';
 ---
 <Base title="Certifications: BRC, EU Organic, USDA Organic, ISO 22000" description="Mico Ceylon Organics is certified to BRC, EU Organic, USDA Organic (NOP), ISO 22000:2018, HACCP, Kosher and ROC. Download our certificates.">
-  <Banner title="Certifications and awards" intro="We are audited against international food safety and organic standards. Download each certificate for your supplier approval file." crumbs={[{ href: '/certifications/', label: 'Certifications' }]} />
+  <Banner title="Certifications" intro="We are audited against international food safety and organic standards. Ask for a copy of any certificate for your supplier approval file." crumbs={[{ href: '/certifications/', label: 'Certifications' }]} />
   <section class="section">
     <div class="wrap grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
       {certifications.map((c) => (
@@ -20,16 +20,20 @@ import { certifications } from '../data/catalog';
             <p>{c.covers}</p>
             {c.pdf
               ? <a href={c.pdf} class="btn btn-line" download style="align-self:flex-start"><Icon name="download" size={20} />Download PDF</a>
-              : <span class="btn btn-line" aria-disabled="true" style="align-self:flex-start"><Icon name="download" size={20} />PDF coming soon</span>}
+              : <a href="/contact/#quote" class="btn btn-line" style="align-self:flex-start">Request a copy</a>}
           </div>
         </article>
       ))}
     </div>
   </section>
   <section class="section soft">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">Awards</span><h2>Awards and recognition</h2></div>
-      <p class="hint">[Mico to add awards here, or remove this section.]</p>
+    <div class="wrap split">
+      <div class="stack" style="gap:16px">
+        <h2>Supplier approval, made simple</h2>
+        <p class="muted">Buyers usually ask for the same documents before a first order. We send them as one pack: current certificates, product specifications, a recent lab analysis, our food safety policy and the completed supplier questionnaire.</p>
+        <a href="/contact/#quote" class="btn btn-green" style="align-self:flex-start">Ask for the supplier pack</a>
+      </div>
+      <img src="/images/scenes/range-papaya.webp" alt="Mico dried papaya range" class="photo" style="height:340px" loading="lazy" />
     </div>
   </section>
   <CtaBanner />

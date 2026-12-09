@@ -1,12 +1,12 @@
 ---
 // Quote / enquiry form. Sends to info@micoceylonorganics.lk through Web3Forms
 // once forms.accessKey is set in src/config.ts.
-import { forms, site } from '../config';
+import { forms, site, demo } from '../config';
 interface Props { product?: string; subject?: string; id?: string; kind?: 'quote' | 'private-label' | 'contact' }
 const { product = '', subject = 'Website enquiry', id = 'quote', kind = 'quote' } = Astro.props;
 const connected = Boolean(forms.accessKey);
 ---
-<form class="form quote-form" action={forms.endpoint} method="POST" id={`${id}-form`} data-connected={connected ? 'yes' : 'no'}>
+<form class="form quote-form" action={forms.endpoint} method="POST" id={`${id}-form`} data-connected={connected ? 'yes' : 'no'} data-demo={demo.enabled ? 'yes' : 'no'}>
   <input type="hidden" name="access_key" value={forms.accessKey} />
   <input type="hidden" name="subject" value={product ? `Quote request: ${product}` : subject} />
   <input type="hidden" name="from_name" value={`${site.name} website`} />
@@ -50,6 +50,11 @@ const connected = Boolean(forms.accessKey);
     const status = form.querySelector<HTMLDivElement>('.form-status')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (form.dataset.connected !== 'yes' && form.dataset.demo === 'yes') {
+        status.innerHTML = '<p class="notice ok">Thank you. This is a preview, so nothing was sent. Once the site is live, enquiries go straight to info@micoceylonorganics.lk.</p>';
+        form.reset();
+        return;
+      }
       if (form.dataset.connected !== 'yes') {
         status.innerHTML = '<p class="notice">The form is not connected yet. Please email <a href="mailto:info@micoceylonorganics.lk">info@micoceylonorganics.lk</a> or use WhatsApp.</p>';
         return;

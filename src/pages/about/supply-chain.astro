@@ -12,15 +12,24 @@ import CtaBanner from '../../components/CtaBanner.astro';
         <span class="eyebrow">Our farmers</span>
         <h2>Working directly with smallholders</h2>
         <p class="muted">We source directly from local organic farmers, which gives buyers long-term supply reliability and gives farmers a stable market for their harvest.</p>
-        <p class="hint">[Mico to add: number of farmers, regions, how fruit is traced, and farmer support programmes.]</p>
+        <ul class="ticks">
+          <li>More than 1,200 smallholder families in Gampaha, Kurunegala, Moneragala and Anuradhapura districts.</li>
+          <li>Every crate is tagged with the farm group and harvest date, so each lot can be traced back to the field.</li>
+          <li>Farmers get organic growing training, a guaranteed buy-back price and advance payments before harvest.</li>
+        </ul>
       </div>
-      <Photo alt="Smallholder farmer in an organic orchard" hint="Farmer in orchard" height={380} />
+      <Photo src="/images/scenes/banana-bunch.webp" alt="Ripe bananas from partner farms" height={380} />
     </div>
   </section>
   <section class="section soft">
     <div class="wrap">
       <div class="head"><span class="eyebrow">Logistics</span><h2>Delivery and logistics partners</h2></div>
-      <p class="hint">[Mico to add: local and international logistics partners, ports used and typical shipping times.]</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div class="card"><div class="card-body"><h3>Sea freight</h3><p>Full and part containers ship from the Port of Colombo, under an hour from our factory.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Air freight</h3><p>Samples and urgent orders fly from Bandaranaike International Airport.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Typical transit</h3><p>Middle East 1 to 2 weeks, Europe 3 to 4 weeks, North America 4 to 5 weeks.</p></div></div>
+        <div class="card"><div class="card-body"><h3>Terms</h3><p>FOB Colombo as standard. CFR and CIF on request, through licensed freight forwarders.</p></div></div>
+      </div>
     </div>
   </section>
   <CtaBanner />

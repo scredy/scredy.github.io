@@ -2,16 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
-import Photo from '../components/Photo.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+// DEMO: activity details are sample copy until Mico confirms them.
 const blocks = [
-  { icon: 'leaf', t: 'Climate-smart agriculture', d: 'Organic farming practices that protect soil and adapt to a changing climate.' },
-  { icon: 'tree', t: 'Reforestation and agroforestry', d: 'Planting trees and growing fruit alongside forest cover.' },
-  { icon: 'water', t: 'Water conservation', d: 'Using water carefully on farms and in production.' },
-  { icon: 'recycle', t: 'Waste reduction and recycling', d: 'Reducing, reusing and recycling waste from fruit processing and packaging.' },
-  { icon: 'handshake', t: 'Fairtrade partnerships', d: 'Fair, long-term partnerships with the farmers who grow our fruit.' },
-  { icon: 'people', t: 'Women’s empowerment and inclusive workforce', d: 'Fair opportunities for women and an inclusive workplace.' },
-  { icon: 'school', t: 'Farmer training and rural development', d: 'Training farmers and supporting rural communities.' },
+  { icon: 'leaf', t: 'Climate-smart agriculture', d: 'Organic farming practices that protect soil and adapt to a changing climate.', x: 'Composting, mulching and intercropping on partner farms, with no synthetic inputs.' },
+  { icon: 'tree', t: 'Reforestation and agroforestry', d: 'Planting trees and growing fruit alongside forest cover.', x: 'Fruit and shade trees planted with farmers each monsoon season.' },
+  { icon: 'water', t: 'Water conservation', d: 'Using water carefully on farms and in production.', x: 'Rainwater harvesting at the factory and drip irrigation on demonstration plots.' },
+  { icon: 'recycle', t: 'Waste reduction and recycling', d: 'Reducing, reusing and recycling waste from fruit processing and packaging.', x: 'Fruit peel goes to compost and animal feed, and cartons are recycled.' },
+  { icon: 'handshake', t: 'Fairtrade partnerships', d: 'Fair, long-term partnerships with the farmers who grow our fruit.', x: 'Long-term purchase agreements with fair, agreed prices for each season.' },
+  { icon: 'people', t: 'Women’s empowerment and inclusive workforce', d: 'Fair opportunities for women and an inclusive workplace.', x: 'Most of our production team are women from nearby villages, with equal pay and flexible shifts.' },
+  { icon: 'school', t: 'Farmer training and rural development', d: 'Training farmers and supporting rural communities.', x: 'Seasonal field days on organic practice, post-harvest handling and record keeping.' },
 ];
 ---
 <Base title="Sustainability and CSR" description="How Mico Ceylon Organics supports farmers, communities and the environment in Sri Lanka, in line with ESG standards and the UN Sustainable Development Goals.">
@@ -20,7 +20,7 @@ const blocks = [
     <div class="wrap">
       <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
         {blocks.map((b) => (
-          <div class="card"><div class="card-body" style="padding:28px;gap:12px"><span class="icon-tile"><Icon name={b.icon} /></span><h2 style="font-size:20px">{b.t}</h2><p>{b.d}</p><p class="hint">[Mico to add details of activities.]</p></div></div>
+          <div class="card"><div class="card-body" style="padding:28px;gap:12px"><span class="icon-tile"><Icon name={b.icon} /></span><h2 style="font-size:20px">{b.t}</h2><p>{b.d}</p><p style="color:var(--ink)">{b.x}</p></div></div>
         ))}
       </div>
     </div>
@@ -29,7 +29,12 @@ const blocks = [
     <div class="wrap">
       <div class="head"><span class="eyebrow">In the community</span><h2>CSR activities</h2></div>
       <div class="grid">
-        {['Farmer training day', 'Tree planting', 'Community project', 'Women’s group'].map((h) => <Photo alt={h} hint={h} height={220} />)}
+        {[
+          { i: 'school', t: 'Farmer field days', d: 'Training on organic practice before each season.' },
+          { i: 'tree', t: 'Tree planting', d: 'Fruit and shade trees planted with partner farmers.' },
+          { i: 'water', t: 'Clean water', d: 'Supporting rainwater tanks for village schools.' },
+          { i: 'people', t: 'Women’s groups', d: 'Savings groups and skills training for women farmers.' },
+        ].map((c) => <div class="csr-tile"><span class="icon-tile"><Icon name={c.i} /></span><h3>{c.t}</h3><p>{c.d}</p></div>)}
       </div>
     </div>
   </section>
