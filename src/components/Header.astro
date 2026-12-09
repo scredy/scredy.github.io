@@ -27,7 +27,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 {demo.enabled && <div class="demo-bar" role="note">{demo.notice}</div>}
 <div class="topbar">
   <div class="wrap topbar-in">
-    <span>Certified organic exporter · {site.address.city}, {site.address.country}</span>
+    <span>Certified organic fruit from {site.address.city}, {site.address.country}</span>
     <span class="row" style="gap:20px">
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <a href={site.phones[0].href}>{site.phones[0].label}</a>

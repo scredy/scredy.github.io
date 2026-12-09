@@ -22,6 +22,10 @@ Search the code for `DEMO` to find each spot.
 | Process video | Poster with "Factory film coming soon". Add a YouTube ID in `processVideoId`. |
 | CSR activities | Icon tiles instead of photos. |
 
+## Real photos
+
+Put real photos in `public/images/photos/` using the file names in `image-prompts.md`. Each one replaces the demo image in its slot automatically. AI-generated pictures of people, the team, the factory or CSR events must not ship as if they were Mico's own.
+
 ## Facts and figures (invented, must be confirmed)
 
 - **Product specs** (`src/data/products.csv`): moisture, shelf life, minimum order, certifications per product, and size for dried fruit and powders.
@@ -32,6 +36,8 @@ Search the code for `DEMO` to find each spot.
 - **Supply chain** (`src/pages/about/supply-chain.astro`): "more than 1,200 smallholder families", the four districts, traceability and farmer support, logistics and transit times.
 - **Sustainability** (`src/pages/sustainability.astro`): every activity detail and the four CSR tiles.
 - **Certifications** (`src/data/catalog.ts`): issuer is generic ("Accredited third-party certification body"); ROC scope is a guess. The page offers "Request a copy" instead of PDFs. The Awards section was replaced with a "supplier pack" section.
+- **Home page story** (`src/pages/index.astro`): the "one drying room and too many bananas" origin story is invented. Mico should tell the real one.
+- **Farmer quote** on the home page: placeholder words and attribution. Record a real partner farmer (with permission) before launch.
 - **Blog** (`src/content/blog/`): three sample articles. The mango season dates and booking deadline are examples.
 
 ## Still not connected

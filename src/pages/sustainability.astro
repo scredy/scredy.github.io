@@ -1,4 +1,5 @@
 ---
+import { photo } from '../lib/photo';
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
@@ -30,11 +31,11 @@ const blocks = [
       <div class="head"><span class="eyebrow">In the community</span><h2>CSR activities</h2></div>
       <div class="grid">
         {[
-          { i: 'school', t: 'Farmer field days', d: 'Training on organic practice before each season.' },
-          { i: 'tree', t: 'Tree planting', d: 'Fruit and shade trees planted with partner farmers.' },
-          { i: 'water', t: 'Clean water', d: 'Supporting rainwater tanks for village schools.' },
-          { i: 'people', t: 'Women’s groups', d: 'Savings groups and skills training for women farmers.' },
-        ].map((c) => <div class="csr-tile"><span class="icon-tile"><Icon name={c.i} /></span><h3>{c.t}</h3><p>{c.d}</p></div>)}
+          { p: 'csr-training', i: 'school', t: 'Farmer field days', d: 'Training on organic practice before each season.' },
+          { p: 'csr-tree-planting', i: 'tree', t: 'Tree planting', d: 'Fruit and shade trees planted with partner farmers.' },
+          { p: 'csr-water', i: 'water', t: 'Clean water', d: 'Supporting rainwater tanks for village schools.' },
+          { p: 'csr-womens-group', i: 'people', t: 'Women’s groups', d: 'Savings groups and skills training for women farmers.' },
+        ].map((c) => { const src = photo(c.p, ''); return <div class="csr-tile">{src ? <img src={src} alt={c.t} class="photo" style="height:180px" loading="lazy" /> : <span class="icon-tile"><Icon name={c.i} /></span>}<h3>{c.t}</h3><p>{c.d}</p></div>; })}
       </div>
     </div>
   </section>

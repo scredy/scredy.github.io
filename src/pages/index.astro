@@ -1,74 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Icon from '../components/Icon.astro';
 import CtaBanner from '../components/CtaBanner.astro';
-import { categories, certifications, stats, whyMico, processSteps } from '../data/catalog';
-import { processVideoId } from '../config';
+import { categories, certifications, processSteps } from '../data/catalog';
+import { photo } from '../lib/photo';
+
 const heroCerts = certifications.slice(0, 5);
+const certNames = certifications.map((c) => c.code);
+const certList = `${certNames.slice(0, -1).join(', ')} and ${certNames.at(-1)}`;
 ---
 <Base title="Certified organic tropical fruit from Sri Lanka" description="Certified organic producer and exporter of dried fruit, fruit powders, canned fruit and king coconut water from Sri Lanka. Bulk and private label supply.">
 
   <!-- Hero -->
   <section class="hero">
-    <img src="/images/scenes/hero-banana.webp" alt="" class="hero-img" fetchpriority="high" />
+    <img src={photo('hero-harvest', '/images/scenes/hero-banana.webp')} alt="" class="hero-img" fetchpriority="high" />
     <div class="wrap hero-in" data-hero>
-      <p class="hero-kicker">Direct producer from Gampaha, Sri Lanka, since 2015</p>
-      <h1>Certified organic tropical fruit from Sri Lanka</h1>
-      <p class="hero-lede">Dehydrated fruit, fruit powders, canned fruit and king coconut water for importers, distributors and food manufacturers.</p>
+      <p class="hero-kicker">Urapola, Gampaha. Drying fruit since 2015.</p>
+      <h1>Organic tropical fruit from Sri Lanka’s family farms</h1>
+      <p class="hero-lede">We buy fruit from smallholders around Gampaha, then dry it, mill it and can it in our own factory for importers and food makers.</p>
       <div class="row">
-        <a href="/products/" class="btn btn-accent">Explore products</a>
-        <a href="/private-label/" class="btn btn-ghost">Private label</a>
+        <a href="/products/" class="btn btn-accent">See what we make</a>
+        <a href="/contact/#quote" class="btn btn-ghost">Ask for a price</a>
       </div>
-      <div class="row hero-certs">
-        <span>Certified by</span>
-        {heroCerts.map((c) => <a href="/certifications/" class="pill">{c.code}</a>)}
+      <p class="hero-certs">Certified {heroCerts.map((c) => c.code).join(', ')} and more</p>
+    </div>
+  </section>
+
+  <!-- Our story, written as a short letter -->
+  <section class="section">
+    <div class="wrap letter">
+      <div class="letter-text">
+        <h2>It started with one drying room and too many bananas</h2>
+        <p>In 2015 the farmers around Urapola had more bananas than the local market could take, and much of the harvest went to waste. We built a small drying room behind the house and started buying what they couldn’t sell.</p>
+        <p>Today we dry around 20 tonnes of fruit a month and fill 100,000 jars, cans and bottles. We are Sri Lanka’s largest producer of dried banana. Most of our fruit still comes from the same families we started with.</p>
+        <p>If you buy from us, you are buying from them too.</p>
+        <p class="signoff">The Mico team, Urapola</p>
+        <a href="/about/" class="btn btn-line" style="align-self:flex-start">Read our story</a>
+      </div>
+      <div class="letter-photos">
+        <Photo src={photo('story-pineapple-farmer', '/images/scenes/fresh-papaya.webp')} alt="A partner farmer with fresh fruit" height={460} class="lp-main" />
+        <Photo src={photo('story-drying-trays', '/images/scenes/banana-coins-bowl.webp')} alt="Banana slices on drying trays" height={220} class="lp-small" />
       </div>
     </div>
   </section>
 
-  <!-- Key figures -->
-  <section class="section tight" aria-label="Key figures">
-    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px">
-      {stats.map((s) => (
-        <div class="reveal" style="border-top:3px solid var(--green);padding-top:16px">
-          <div style="font-family:var(--font-head);font-size:40px;font-weight:700;color:var(--green);line-height:1.1" data-count={s.count} data-suffix={s.suffix}>{s.big}</div>
-          <div class="muted">{s.label}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Our story -->
-  <section class="section" style="padding-top:24px">
-    <div class="wrap split">
-      <div class="stack reveal" style="gap:18px">
-        <span class="eyebrow">Our story</span>
-        <h2>From smallholder farms in Gampaha to food makers worldwide</h2>
-        <p class="muted">Mico Ceylon Organics was founded in 2015 to bring Sri Lanka's organic tropical fruit to global buyers. We work directly with local organic farmers, process fruit in our own facility and export under certified organic standards.</p>
-        <p class="muted">Our vision is to become one of the leading and most recognised organic food exporters in South Asia, empowering local organic farmers and the rural economy.</p>
-        <a href="/about/" class="btn btn-green" style="align-self:flex-start">Read more about us</a>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
-        <Photo src="/images/scenes/young-jackfruit-cut.webp" alt="Young jackfruit, cut and ready for processing" height={434} class="tall" />
-        <div class="stack" style="gap:14px">
-          <Photo src="/images/scenes/banana-bunch.webp" alt="Ripe bananas and banana coins" height={210} />
-          <Photo src="/images/scenes/papaya-dices-bowl.webp" alt="Dried papaya dices" height={210} />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Product categories -->
+  <!-- Product lines -->
   <section class="section soft">
     <div class="wrap">
-      <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:32px">
-        <div class="stack" style="gap:8px"><span class="eyebrow">Product range</span><h2>Four organic product lines</h2></div>
-        <a href="/products/" class="link">View full catalogue →</a>
+      <div class="row section-top">
+        <h2>What we make</h2>
+        <a href="/products/" class="link">All 39 products</a>
       </div>
       <div class="grid">
         {categories.map((c) => (
-          <a href={`/products/${c.slug}/`} class="cat-tile reveal">
+          <a href={`/products/${c.slug}/`} class="cat-tile">
             <img src={c.image} alt="" loading="lazy" />
             <div class="cat-body"><h3>{c.name}</h3><p>{c.short}</p></div>
           </a>
@@ -77,19 +62,34 @@ const heroCerts = certifications.slice(0, 5);
     </div>
   </section>
 
-  <!-- Why choose Mico -->
+  <!-- A farmer's voice. DEMO: placeholder quote until Mico records a real one. -->
+  <section class="voice">
+    <img src={photo('supply-farmer-orchard', '/images/scenes/banana-bunch.webp')} alt="" loading="lazy" />
+    <div class="wrap voice-in">
+      <blockquote>
+        <p>“They pay before the harvest and they come back every season. I don’t have to wait at the market hoping for a buyer.”</p>
+        <footer>Partner farmer, Kurunegala district</footer>
+      </blockquote>
+      <a href="/about/supply-chain/" class="btn btn-ghost">How we work with farmers</a>
+    </div>
+  </section>
+
+  <!-- How it's made -->
   <section class="section">
     <div class="wrap">
-      <div class="head"><span class="eyebrow">Why choose Mico</span><h2>Why global buyers choose Mico</h2></div>
-      <div class="grid five">
-        {whyMico.map((w) => (
-          <div class="stack reveal" style="gap:10px">
-            <span class="icon-tile"><Icon name={w.icon} /></span>
-            <h3 style="font-size:18px">{w.title}</h3>
-            <p class="muted" style="font-size:15px">{w.body}</p>
-          </div>
-        ))}
+      <div class="row section-top">
+        <h2>From the farm gate to your container</h2>
+        <a href="/about/process/" class="link">Our process and capacity</a>
       </div>
+      <ol class="process-row">
+        {processSteps.map((s) => (
+          <li>
+            <Photo src={s.image} alt={s.title} height={190} />
+            <strong>{s.title}</strong>
+            <span>{s.body}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -97,68 +97,29 @@ const heroCerts = certifications.slice(0, 5);
   <section class="section dark">
     <div class="wrap split">
       <div class="stack" style="gap:18px">
-        <span class="eyebrow">Private label</span>
-        <h2>Your brand, our certified organic fruit</h2>
-        <p class="muted">We produce and pack under your label, from bulk cartons to retail-ready packs.</p>
+        <h2>Your brand on our fruit</h2>
+        <p class="muted">Many of our buyers sell under their own name. We pack into your pouch, jar or carton, send a sample for your approval, and prepare the export papers.</p>
         <ul class="ticks">
-          <li>Bulk, retail and custom packaging</li>
-          <li>Your artwork, with a sample for approval before production</li>
-          <li>Export documents with every shipment</li>
-          <li>Certified organic for EU, US and other markets</li>
+          <li>Bulk cartons, retail pouches, jars, cans and bottles</li>
+          <li>A sample in your packaging before we produce</li>
+          <li>Organic certificates for the EU, US and other markets</li>
         </ul>
-        <a href="/private-label/" class="btn btn-accent" style="align-self:flex-start">Explore private label</a>
+        <a href="/private-label/" class="btn btn-accent" style="align-self:flex-start">How private label works</a>
       </div>
       <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
-        <figure class="pl-fig"><Photo src="/images/scenes/private-label-blank.webp" alt="A plain pouch ready for your label" height={300} /><figcaption>Your label</figcaption></figure>
+        <figure class="pl-fig"><Photo src={photo('pl-blank-pouch', '/images/scenes/private-label-blank.webp')} alt="A plain pouch ready for your label" height={300} /><figcaption>Your label</figcaption></figure>
         <figure class="pl-fig"><Photo src="/images/products/organic-dried-banana-coins.webp" alt="A finished retail pouch" height={300} /><figcaption>Finished pack</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- Certifications -->
-  <section class="section">
-    <div class="wrap">
-      <div class="head center"><span class="eyebrow">Certifications</span><h2>Audited, certified, export-ready</h2></div>
-      <div class="badges">
-        {certifications.map((c) => (
-          <a href={c.pdf || '/certifications/'} class="badge reveal">{c.code}<small>{c.pdf ? 'PDF ↓' : 'Details'}</small></a>
-        ))}
-      </div>
-      <div style="text-align:center;margin-top:32px"><a href="/certifications/" class="btn btn-line">View all certifications</a></div>
-    </div>
-  </section>
-
-  <!-- Production process -->
-  <section class="section soft">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">Production process</span><h2>From farm gate to export container</h2></div>
-      <div class="split">
-        {processVideoId
-          ? <div style="aspect-ratio:16/9;border-radius:16px;overflow:hidden"><iframe src={`https://www.youtube-nocookie.com/embed/${processVideoId}`} title="Mico production process video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>
-          : <div class="video-poster" style="height:340px"><img src="/images/scenes/range-mango.webp" alt="" loading="lazy" /><span class="vp-play"><Icon name="play" size={28} /></span><span class="vp-cap">Factory film coming soon</span></div>}
-        <ol class="steps">
-          {processSteps.map((s) => <li><div><strong>{s.title}</strong><span>{s.body}</span></div></li>)}
-        </ol>
-      </div>
-      <div style="margin-top:28px"><a href="/about/process/" class="link">See our full process and capacity →</a></div>
-    </div>
-  </section>
-
-  <!-- Purpose -->
-  <section class="section">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">Our purpose</span><h2>Good for buyers, farmers and the land</h2></div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-        <a href="/about/supply-chain/" class="card reveal"><Photo src="/images/scenes/young-jackfruit-cut.webp" alt="Young jackfruit from a partner farm" height={180} /><div class="card-body"><h3>Traceable supply chain</h3><p>How we source from local organic smallholder farmers.</p></div></a>
-        <a href="/sustainability/" class="card reveal"><Photo src="/images/scenes/mango-leaves.webp" alt="Mango trees and dried mango" height={180} /><div class="card-body"><h3>Sustainability and CSR</h3><p>Farmer training, water care, waste reduction and more.</p></div></a>
-        <a href="/certifications/" class="card reveal"><Photo src="/images/scenes/range-papaya.webp" alt="Certified organic papaya range" height={180} /><div class="card-body"><h3>Certifications</h3><p>The standards we are audited against.</p></div></a>
-      </div>
+  <!-- Certificates, said plainly -->
+  <section class="section tight">
+    <div class="wrap cert-line">
+      <p>We are audited every year and hold {certList} certificates. Copies are part of our supplier pack.</p>
+      <a href="/certifications/" class="btn btn-line">See our certificates</a>
     </div>
   </section>
 
   <CtaBanner />
 </Base>
-
-<style>
-  @media (max-width: 520px) { :global(.tall) { height: 220px !important; } }
-</style>

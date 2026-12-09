@@ -1,15 +1,15 @@
 ---
 import { waLink } from '../config';
 interface Props { title?: string; text?: string }
-const { title = 'Let’s build your organic product line together', text = 'Tell us the product, volume and packaging you need. We reply within one business day.' } = Astro.props;
+const { title = 'Tell us what you need', text = 'The product, the volume and the pack. Our export team replies within one working day, with a price and a sample offer.' } = Astro.props;
 ---
 <section class="section">
   <div class="wrap">
-    <div class="cta-box reveal">
+    <div class="cta-box">
       <div style="flex:1 1 420px"><h2>{title}</h2><p>{text}</p></div>
       <div class="row">
-        <a href="/contact/#quote" class="btn btn-accent">Contact now</a>
-        <a href={waLink('Hello Mico, I would like a quote.')} class="btn btn-ghost" rel="noopener">WhatsApp us</a>
+        <a href="/contact/#quote" class="btn btn-accent">Ask for a price</a>
+        <a href={waLink('Hello Mico, I would like a quote.')} class="btn btn-ghost" rel="noopener">Message us on WhatsApp</a>
       </div>
     </div>
   </div>

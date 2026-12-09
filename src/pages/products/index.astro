@@ -14,7 +14,7 @@ import { products, productsIn } from '../../lib/products';
       {categories.map((c) => (
         <a href={`/products/${c.slug}/`} class="card">
           <Photo src={c.image} alt={c.name} hint={c.photoHint} height={170} />
-          <div class="card-body"><h3>{c.name}</h3><p>{c.short}</p><span class="link">{productsIn(c.slug).length} products →</span></div>
+          <div class="card-body"><h3>{c.name}</h3><p>{c.short}</p><span class="link">{productsIn(c.slug).length} products</span></div>
         </a>
       ))}
     </div>
