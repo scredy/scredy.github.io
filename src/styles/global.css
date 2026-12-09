@@ -1,8 +1,10 @@
-/* Colour palette A · Leaf & Mango. Swap these values for Mico's logo colours. */
+/* Palette taken from logo concept 1 (forest green, leaf green, sun gold) and the pouch brown. */
 :root {
-  --green: #1F6B3A;
-  --green-deep: #12351F;
-  --accent: #F2A33A;
+  --green: #1E6B2E;
+  --green-deep: #0F3B1C;
+  --leaf: #6BAF3A;
+  --accent: #F4B41A;
+  --brown: #7A3E12;
   --bg: #FAF8F2;
   --soft: #EDF2E8;
   --ink: #17241B;
@@ -13,7 +15,7 @@
   --footer: #0F1E15;
   --radius: 16px;
   --max: 1200px;
-  --font-head: 'Lexend', system-ui, sans-serif;
+  --font-head: 'Poppins', system-ui, sans-serif;
   --font-body: 'Source Sans 3', system-ui, sans-serif;
 }
 
@@ -22,7 +24,7 @@ html { scroll-behavior: smooth; }
 html.lenis { scroll-behavior: auto; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
-h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.015em; }
 h1 { font-size: clamp(34px, 5vw, 56px); }
 h2 { font-size: clamp(28px, 3.4vw, 38px); }
 h3 { font-size: 20px; }
@@ -51,7 +53,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: inherit; transition: background-color .2s, color .2s, border-color .2s; }
 .btn-accent { background: var(--accent); color: #1A1A1A; }
-.btn-accent:hover { background: #E29226; }
+.btn-accent:hover { background: #E0A010; }
 .btn-green { background: var(--green); color: var(--white); }
 .btn-green:hover { background: #185730; }
 .btn-line { border-color: var(--green); color: var(--green); background: transparent; }
@@ -127,10 +129,48 @@ th { width: 36%; font-weight: 700; background: #F7F9F4; }
 .chip { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid #B9C4B4; background: var(--white); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
 
+/* Home hero: full-bleed product photograph under a green wash */
+.hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end; color: var(--white); overflow: hidden; background: var(--green-deep); }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 60%; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(10,40,19,.96) 0%, rgba(10,40,19,.88) 38%, rgba(10,40,19,.35) 62%, rgba(10,40,19,0) 80%), linear-gradient(0deg, rgba(10,40,19,.55), transparent 45%); }
+.hero-in { position: relative; z-index: 2; width: 100%; padding-top: 120px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 22px; }
+.hero h1 { max-width: 12em; font-size: clamp(36px, 5.2vw, 64px); font-weight: 700; line-height: 1.06; letter-spacing: -0.025em; }
+.hero-kicker { font-weight: 600; color: var(--accent); font-size: 16px; }
+.hero-lede { font-size: 20px; max-width: 30em; color: #E2ECE3; }
+.hero-certs { margin-top: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.22); max-width: 640px; }
+.hero-certs span { font-size: 14px; color: #C9D9CC; margin-right: 4px; }
+.hero-certs .pill { min-height: 36px; background: rgba(255,255,255,.12); color: var(--white); border: 1px solid rgba(255,255,255,.3); text-decoration: none; }
+.hero-certs .pill:hover { background: var(--white); color: var(--green-deep); }
+
+/* Category tiles: photo-led, text on a gradient */
+.cat-tile { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; text-decoration: none; color: var(--white); background: var(--green-deep); }
+.cat-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.cat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,40,19,.92) 0%, rgba(10,40,19,.55) 40%, transparent 70%); }
+.cat-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+.cat-body p { font-size: 15px; color: #DCE8DE; }
+.cat-tile:hover img { transform: scale(1.04); }
+
+/* Video poster used until a real film is added */
+.video-poster { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--green-deep); }
+.video-poster img { width: 100%; height: 100%; object-fit: cover; opacity: .6; }
+.vp-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -60%); width: 76px; height: 76px; border-radius: 38px; background: var(--accent); color: #1A1A1A; display: flex; align-items: center; justify-content: center; }
+.vp-cap { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; color: var(--white); font-weight: 600; }
+
+.timeline { list-style: none; margin: 4px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--leaf); display: flex; flex-direction: column; gap: 12px; }
+.timeline li { display: flex; gap: 14px; align-items: baseline; }
+.timeline strong { font-family: var(--font-head); color: var(--green); min-width: 3em; }
+.csr-tile { background: var(--white); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--leaf); }
+.csr-tile p { color: var(--ink-2); font-size: 15px; }
+.pl-fig { margin: 0; position: relative; }
+.pl-fig figcaption { position: absolute; left: 12px; bottom: 12px; background: var(--white); color: var(--green-deep); font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 14px; }
+
 /* Scroll motion is handled by GSAP + Lenis (src/scripts/motion.ts). */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a.card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a.card:hover, .cat-tile:hover img { transform: none; } }
 
 @media (max-width: 640px) {
   .section { padding: 52px 0; }
   .cta-box { padding: 36px 24px; }
+  .hero { min-height: 640px; }
+  .hero::before { background: linear-gradient(0deg, rgba(10,40,19,.95) 0%, rgba(10,40,19,.75) 60%, rgba(10,40,19,.35) 100%); }
+  .cat-tile { aspect-ratio: 4 / 3; }
 }

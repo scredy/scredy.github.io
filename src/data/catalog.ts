@@ -16,7 +16,7 @@ export const categories: Category[] = [
     short: 'Pineapple, mango, banana, jackfruit and papaya in rings, strips, dices and halves.',
     intro:
       'Organic dehydrated tropical fruit, dried in our own facility in Gampaha. Available in a range of cuts and sizes, in bulk, retail or private label packs.',
-    image: '',
+    image: '/images/scenes/range-mango.webp',
     photoHint: 'Dried mango strips and banana coins',
   },
   {
@@ -25,7 +25,7 @@ export const categories: Category[] = [
     short: 'Banana, mango, pineapple, papaya and jackfruit powders, plus green banana flour.',
     intro:
       'Organic fruit powders and flours for bakery, beverage, confectionery and food manufacturing.',
-    image: '',
+    image: '/images/scenes/group-powders.webp',
     photoHint: 'Fruit powders in bowls',
   },
   {
@@ -34,7 +34,7 @@ export const categories: Category[] = [
     short: 'Fruit in natural juice, mango puree, young jackfruit and banana blossom in brine.',
     intro:
       'Organic fruit in natural pineapple or mango juice, fruit puree, and jackfruit and banana blossom in brine. Jars, cans and vacuum pouches.',
-    image: '',
+    image: '/images/scenes/group-canned.webp',
     photoHint: 'Jars and cans of fruit',
   },
   {
@@ -43,7 +43,7 @@ export const categories: Category[] = [
     short: 'Natural, or blended with pineapple, passion fruit or lemongrass. 350 ml.',
     intro:
       'Organic Sri Lankan king coconut water, natural or blended with fruit juice and herbs. 350 ml bottles.',
-    image: '',
+    image: '/images/scenes/group-coconut.webp',
     photoHint: 'King coconut water bottles',
   },
 ];
@@ -59,15 +59,15 @@ export type Certification = {
   logo: string; // path under /public; empty = text badge
 };
 
-// Wording for "issuer" and "covers" is generic until Mico confirms the exact details.
+// DEMO: issuer wording is generic until Mico confirms the exact body for each certificate.
 export const certifications: Certification[] = [
-  { code: 'BRC', name: 'BRCGS Food Safety', issuer: '[Certification body – to confirm]', covers: 'Global standard for food safety and quality management in manufacturing.', pdf: '', logo: '' },
-  { code: 'EU Organic', name: 'EU Organic', issuer: '[Certification body – to confirm]', covers: 'Organic production and processing for sale in the European Union.', pdf: '', logo: '' },
-  { code: 'USDA Organic', name: 'USDA Organic (NOP)', issuer: '[Certification body – to confirm]', covers: 'Organic production and handling under the US National Organic Program.', pdf: '', logo: '' },
-  { code: 'ISO 22000', name: 'ISO 22000:2018', issuer: '[Certification body – to confirm]', covers: 'Food safety management system across the supply chain.', pdf: '', logo: '' },
-  { code: 'HACCP', name: 'HACCP', issuer: '[Certification body – to confirm]', covers: 'Hazard analysis and critical control points for food safety.', pdf: '', logo: '' },
-  { code: 'Kosher', name: 'Kosher', issuer: '[Certification body – to confirm]', covers: 'Products prepared in line with kosher dietary requirements.', pdf: '', logo: '' },
-  { code: 'ROC', name: 'ROC', issuer: '[Certification body – to confirm]', covers: '[Scope – to confirm with Mico]', pdf: '', logo: '' },
+  { code: 'BRC', name: 'BRCGS Food Safety', issuer: 'Accredited third-party certification body' /* DEMO */, covers: 'Global standard for food safety and quality management in manufacturing.', pdf: '', logo: '' },
+  { code: 'EU Organic', name: 'EU Organic', issuer: 'Accredited third-party certification body' /* DEMO */, covers: 'Organic production and processing for sale in the European Union.', pdf: '', logo: '' },
+  { code: 'USDA Organic', name: 'USDA Organic (NOP)', issuer: 'Accredited third-party certification body' /* DEMO */, covers: 'Organic production and handling under the US National Organic Program.', pdf: '', logo: '' },
+  { code: 'ISO 22000', name: 'ISO 22000:2018', issuer: 'Accredited third-party certification body' /* DEMO */, covers: 'Food safety management system across the supply chain.', pdf: '', logo: '' },
+  { code: 'HACCP', name: 'HACCP', issuer: 'Accredited third-party certification body' /* DEMO */, covers: 'Hazard analysis and critical control points for food safety.', pdf: '', logo: '' },
+  { code: 'Kosher', name: 'Kosher', issuer: 'Accredited third-party certification body' /* DEMO */, covers: 'Products prepared in line with kosher dietary requirements.', pdf: '', logo: '' },
+  { code: 'ROC', name: 'ROC', issuer: 'Accredited third-party certification body' /* DEMO */, covers: 'Registration and compliance for food export.' /* DEMO */, pdf: '', logo: '' },
   // FDA registration: add here once confirmed.
 ];
 
@@ -87,9 +87,54 @@ export const whyMico = [
 ];
 
 export const processSteps = [
-  { title: 'Receiving fruit', body: 'Fresh organic fruit arrives from partner farms and is inspected.' },
-  { title: 'Washing and cutting', body: 'Fruit is cleaned, peeled and cut to the buyer’s specification.' },
-  { title: 'Drying or canning', body: 'Controlled dehydration, or filling in natural juice or brine.' },
-  { title: 'Quality control', body: 'Colour, sweetness and moisture are checked on every batch.' },
-  { title: 'Packing and export', body: 'Packed in bulk, retail or private label, with export documents.' },
+  { title: 'Receiving fruit', body: 'Fresh organic fruit arrives from partner farms and is inspected.', image: '/images/scenes/banana-bunch.webp' },
+  { title: 'Washing and cutting', body: 'Fruit is cleaned, peeled and cut to the buyer’s specification.', image: '/images/scenes/mango-cheek.webp' },
+  { title: 'Drying or canning', body: 'Controlled dehydration, or filling in natural juice or brine.', image: '/images/scenes/papaya-strips-table.webp' },
+  { title: 'Quality control', body: 'Colour, sweetness and moisture are checked on every batch.', image: '/images/scenes/banana-coins-bowl.webp' },
+  { title: 'Packing and export', body: 'Packed in bulk, retail or private label, with export documents.', image: '/images/scenes/range-mango.webp' },
 ];
+
+// Extra photos shown on each product page, by fruit. First image = close-up, second = range shot.
+// DEMO: built from Mico's packaging concept renders; replace with real product photography.
+export const fruitPhotos: Record<string, { src: string; alt: string }[]> = {
+  Banana: [
+    { src: '/images/scenes/banana-coins-bowl.webp', alt: 'Dried banana coins in a wooden bowl' },
+    { src: '/images/scenes/hero-banana.webp', alt: 'Mico dried banana range' },
+    { src: '/images/scenes/banana-flour-bowl.webp', alt: 'Banana flour and banana dices' },
+  ],
+  Mango: [
+    { src: '/images/scenes/mango-cheek.webp', alt: 'Fresh mango cut into cubes' },
+    { src: '/images/scenes/range-mango.webp', alt: 'Mico dried mango range' },
+    { src: '/images/scenes/mango-leaves.webp', alt: 'Mango leaves and dried mango strips' },
+  ],
+  Papaya: [
+    { src: '/images/scenes/fresh-papaya.webp', alt: 'Fresh papaya and dried papaya strips' },
+    { src: '/images/scenes/range-papaya.webp', alt: 'Mico dried papaya range' },
+    { src: '/images/scenes/papaya-dices-bowl.webp', alt: 'Dried papaya dices in a bowl' },
+  ],
+  Jackfruit: [
+    { src: '/images/scenes/young-jackfruit-cut.webp', alt: 'Young jackfruit, cut' },
+    { src: '/images/scenes/range-jackfruit.webp', alt: 'Mico dried jackfruit range' },
+    { src: '/images/scenes/young-jackfruit.webp', alt: 'Dried young jackfruit pack' },
+  ],
+  'Banana blossom': [
+    { src: '/images/scenes/banana-blossom.webp', alt: 'Dried banana blossom pack' },
+    { src: '/images/products/organic-banana-blossoms-in-brine.webp', alt: 'Banana blossom in brine' },
+    { src: '/images/scenes/banana-bunch.webp', alt: 'Bananas from partner farms' },
+  ],
+  Pineapple: [
+    { src: '/images/scenes/group-pineapple.webp', alt: 'Mico dried pineapple range' },
+    { src: '/images/scenes/group-canned.webp', alt: 'Pineapple and mango in natural juice' },
+    { src: '/images/scenes/group-powders.webp', alt: 'Mico fruit powders' },
+  ],
+  'King coconut': [
+    { src: '/images/scenes/group-coconut.webp', alt: 'Mico king coconut water range' },
+    { src: '/images/products/organic-king-coconut-water-natural.webp', alt: 'Natural king coconut water' },
+    { src: '/images/products/organic-king-coconut-water-with-lemongrass.webp', alt: 'King coconut water with lemongrass' },
+  ],
+  'Mixed fruit': [
+    { src: '/images/scenes/group-canned.webp', alt: 'Fruit in natural juice' },
+    { src: '/images/scenes/fresh-papaya.webp', alt: 'Fresh papaya' },
+    { src: '/images/scenes/mango-cheek.webp', alt: 'Fresh mango' },
+  ],
+};

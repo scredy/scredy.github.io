@@ -53,10 +53,10 @@ const ld = [org, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])]
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   {image && <meta property="og:image" content={new URL(image, site.url).href} />}
-  <meta name="theme-color" content="#12351F" />
+  <meta name="theme-color" content="#0F3B1C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" />
   {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body>
