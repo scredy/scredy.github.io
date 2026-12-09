@@ -1,9 +1,11 @@
 ---
-interface Props { title: string; intro?: string; crumbs?: { href: string; label: string }[] }
-const { title, intro, crumbs = [] } = Astro.props;
+import { photo } from '../lib/photo';
+interface Props { title: string; intro?: string; crumbs?: { href: string; label: string }[]; image?: string }
+const { title, intro, crumbs = [], image = photo('og-share', '/images/scenes/range-jackfruit.webp') } = Astro.props;
 ---
 <section class="banner">
-  <div class="wrap">
+  <img src={image} alt="" class="banner-img" />
+  <div class="wrap banner-in">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>{crumbs.map((c) => <> › <a href={c.href}>{c.label}</a></>)}

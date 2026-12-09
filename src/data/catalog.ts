@@ -1,3 +1,4 @@
+import { photo } from '../lib/photo';
 // Product categories, certifications and other shared lists.
 
 export type Category = {
@@ -16,7 +17,7 @@ export const categories: Category[] = [
     short: 'Pineapple, mango, banana, jackfruit and papaya in rings, strips, dices and halves.',
     intro:
       'Organic dehydrated tropical fruit, dried in our own facility in Gampaha. Available in a range of cuts and sizes, in bulk, retail or private label packs.',
-    image: '/images/scenes/range-mango.webp',
+    image: photo('cat-dehydrated', '/images/scenes/range-mango.webp'),
     photoHint: 'Dried mango strips and banana coins',
   },
   {
@@ -25,7 +26,7 @@ export const categories: Category[] = [
     short: 'Banana, mango, pineapple, papaya and jackfruit powders, plus green banana flour.',
     intro:
       'Organic fruit powders and flours for bakery, beverage, confectionery and food manufacturing.',
-    image: '/images/scenes/group-powders.webp',
+    image: photo('cat-powders', '/images/scenes/group-powders.webp'),
     photoHint: 'Fruit powders in bowls',
   },
   {
@@ -34,7 +35,7 @@ export const categories: Category[] = [
     short: 'Fruit in natural juice, mango puree, young jackfruit and banana blossom in brine.',
     intro:
       'Organic fruit in natural pineapple or mango juice, fruit puree, and jackfruit and banana blossom in brine. Jars, cans and vacuum pouches.',
-    image: '/images/scenes/group-canned.webp',
+    image: photo('cat-canned', '/images/scenes/group-canned.webp'),
     photoHint: 'Jars and cans of fruit',
   },
   {
@@ -43,7 +44,7 @@ export const categories: Category[] = [
     short: 'Natural, or blended with pineapple, passion fruit or lemongrass. 350 ml.',
     intro:
       'Organic Sri Lankan king coconut water, natural or blended with fruit juice and herbs. 350 ml bottles.',
-    image: '/images/scenes/group-coconut.webp',
+    image: photo('cat-coconut', '/images/scenes/group-coconut.webp'),
     photoHint: 'King coconut water bottles',
   },
 ];
@@ -87,11 +88,11 @@ export const whyMico = [
 ];
 
 export const processSteps = [
-  { title: 'Receiving fruit', body: 'Fresh organic fruit arrives from partner farms and is inspected.', image: '/images/scenes/banana-bunch.webp' },
-  { title: 'Washing and cutting', body: 'Fruit is cleaned, peeled and cut to the buyer’s specification.', image: '/images/scenes/mango-cheek.webp' },
-  { title: 'Drying or canning', body: 'Controlled dehydration, or filling in natural juice or brine.', image: '/images/scenes/papaya-strips-table.webp' },
-  { title: 'Quality control', body: 'Colour, sweetness and moisture are checked on every batch.', image: '/images/scenes/banana-coins-bowl.webp' },
-  { title: 'Packing and export', body: 'Packed in bulk, retail or private label, with export documents.', image: '/images/scenes/range-mango.webp' },
+  { title: 'Receiving fruit', body: 'Fresh organic fruit arrives from partner farms and is inspected.', image: photo('process-receiving', '/images/scenes/banana-bunch.webp') },
+  { title: 'Washing and cutting', body: 'Fruit is cleaned, peeled and cut to the buyer’s specification.', image: photo('process-cutting', '/images/scenes/mango-cheek.webp') },
+  { title: 'Drying or canning', body: 'Controlled dehydration, or filling in natural juice or brine.', image: photo('process-drying', '/images/scenes/papaya-strips-table.webp') },
+  { title: 'Quality control', body: 'Colour, sweetness and moisture are checked on every batch.', image: photo('process-quality', '/images/scenes/banana-coins-bowl.webp') },
+  { title: 'Packing and export', body: 'Packed in bulk, retail or private label, with export documents.', image: photo('process-packing', '/images/scenes/range-mango.webp') },
 ];
 
 // Extra photos shown on each product page, by fruit. First image = close-up, second = range shot.

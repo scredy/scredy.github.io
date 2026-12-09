@@ -1,4 +1,5 @@
 ---
+import { photo } from '../../lib/photo';
 import Base from '../../layouts/Base.astro';
 import Banner from '../../components/Banner.astro';
 import Photo from '../../components/Photo.astro';
@@ -25,7 +26,7 @@ import { site } from '../../config';
         </ol>
         <p class="muted">Today our fruit reaches buyers in Europe, the Middle East, North America and East Asia.</p>
       </div>
-      <Photo src="/images/scenes/range-jackfruit.webp" alt="Mico dried jackfruit packs" height={400} />
+      <Photo src={photo('about-team', '/images/scenes/range-jackfruit.webp')} alt="The Mico team" height={400} />
     </div>
   </section>
 
@@ -60,10 +61,10 @@ import { site } from '../../config';
 
   <section class="section soft">
     <div class="wrap grid">
-      <a href="/about/process/" class="card"><div class="card-body"><h3>Our process</h3><p>How fruit moves from farm to export container.</p><span class="link">Read more →</span></div></a>
-      <a href="/about/process/#capacity" class="card"><div class="card-body"><h3>Capacity and quality control</h3><p>Monthly volumes, lead times and quality checks.</p><span class="link">Read more →</span></div></a>
-      <a href="/about/supply-chain/" class="card"><div class="card-body"><h3>Supply chain and farmers</h3><p>Our network of local organic smallholder farmers.</p><span class="link">Read more →</span></div></a>
-      <a href="/about/gallery/" class="card"><div class="card-body"><h3>Gallery</h3><p>Photos of our farms, fruit and factory.</p><span class="link">View gallery →</span></div></a>
+      <a href="/about/process/" class="card"><div class="card-body"><h3>Our process</h3><p>How fruit moves from farm to export container.</p><span class="link">Read more</span></div></a>
+      <a href="/about/process/#capacity" class="card"><div class="card-body"><h3>Capacity and quality control</h3><p>Monthly volumes, lead times and quality checks.</p><span class="link">Read more</span></div></a>
+      <a href="/about/supply-chain/" class="card"><div class="card-body"><h3>Supply chain and farmers</h3><p>Our network of local organic smallholder farmers.</p><span class="link">Read more</span></div></a>
+      <a href="/about/gallery/" class="card"><div class="card-body"><h3>Gallery</h3><p>Photos of our farms, fruit and factory.</p><span class="link">View gallery</span></div></a>
     </div>
   </section>
   <CtaBanner />

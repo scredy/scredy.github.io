@@ -1,4 +1,5 @@
 ---
+import { photo } from '../lib/photo';
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import Photo from '../components/Photo.astro';
@@ -30,9 +31,9 @@ const steps = [
     <div class="wrap">
       <div class="head"><span class="eyebrow">Packaging options</span><h2>Bulk, retail or custom</h2></div>
       <div class="grid">
-        <div class="card"><Photo src="/images/products/organic-shredded-jackfruit.webp" alt="Bulk vacuum pack of shredded jackfruit" height={220} /><div class="card-body"><h3>Bulk</h3><p>Cartons and bags for food manufacturers and repackers.</p></div></div>
-        <div class="card"><Photo src="/images/scenes/group-canned.webp" alt="Retail jars and cans" height={220} /><div class="card-body"><h3>Retail</h3><p>Ready-to-sell pouches, jars, cans and bottles.</p></div></div>
-        <div class="card"><Photo src="/images/scenes/private-label-blank.webp" alt="Pouch ready for your own label" height={220} /><div class="card-body"><h3>Custom</h3><p>Your own pack format and artwork.</p></div></div>
+        <div class="card"><Photo src={photo('pl-bulk-cartons', '/images/products/organic-shredded-jackfruit.webp')} alt="Bulk vacuum pack of shredded jackfruit" height={220} /><div class="card-body"><h3>Bulk</h3><p>Cartons and bags for food manufacturers and repackers.</p></div></div>
+        <div class="card"><Photo src={photo('pl-retail-shelf', '/images/scenes/group-canned.webp')} alt="Retail packs on a shop shelf" height={220} /><div class="card-body"><h3>Retail</h3><p>Ready-to-sell pouches, jars, cans and bottles.</p></div></div>
+        <div class="card"><Photo src={photo('pl-blank-pouch', '/images/scenes/private-label-blank.webp')} alt="Pouch ready for your own label" height={220} /><div class="card-body"><h3>Custom</h3><p>Your own pack format and artwork.</p></div></div>
       </div>
     </div>
   </section>

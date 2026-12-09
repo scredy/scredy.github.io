@@ -1,5 +1,6 @@
 // Reads src/data/products.csv (edit it in Excel or Google Sheets and save as CSV).
 import raw from '../data/products.csv?raw';
+import { photo } from './photo';
 
 export type Product = {
   slug: string;
@@ -50,6 +51,7 @@ const keys = header.map((h) => h.trim());
 export const products: Product[] = body.map((cells) => {
   const p: Record<string, string> = {};
   keys.forEach((k, i) => (p[k] = (cells[i] ?? '').trim()));
+  p.image = photo(`products/${p.slug}`, p.image);
   return p as unknown as Product;
 });
 

@@ -1,4 +1,5 @@
 ---
+import { photo } from '../../lib/photo';
 import Base from '../../layouts/Base.astro';
 import Banner from '../../components/Banner.astro';
 import Photo from '../../components/Photo.astro';
@@ -18,7 +19,7 @@ import CtaBanner from '../../components/CtaBanner.astro';
           <li>Farmers get organic growing training, a guaranteed buy-back price and advance payments before harvest.</li>
         </ul>
       </div>
-      <Photo src="/images/scenes/banana-bunch.webp" alt="Ripe bananas from partner farms" height={380} />
+      <Photo src={photo('supply-crates', '/images/scenes/banana-bunch.webp')} alt="Fruit collected from partner farms" height={380} />
     </div>
   </section>
   <section class="section soft">
