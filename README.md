@@ -58,6 +58,12 @@ Until the key is added, the forms ask visitors to email or WhatsApp you instead.
 
 ## Put it online
 
+### GitHub Pages (set up)
+
+Every push to `main` builds the site and publishes it at https://scredy.github.io/ using `.github/workflows/deploy.yml`. One-time setting: in the repository go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+
+### Other hosts
+
 Any static host works. The free plans of these are enough:
 
 - **Cloudflare Pages** or **Netlify**: connect your Git repository, or drag and drop the `dist` folder. Use build command `npm run build` and output folder `dist`.
