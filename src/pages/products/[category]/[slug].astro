@@ -41,7 +41,7 @@ const schema = {
   ...(p.image ? { image: new URL(p.image, site.url).href } : {}),
 };
 ---
-<Base title={`${p.name} supplier, Sri Lanka`} description={`${p.short} Bulk and private label supply from Mico Ceylon Organics, Sri Lanka.`} schema={schema} image={p.image || undefined}>
+<Base title={`Organic ${p.name.toLowerCase()} supplier, Sri Lanka`} description={`${p.short} Bulk and private label supply from Mico Ceylon Organics, Sri Lanka.`} schema={schema} image={p.image || undefined}>
   <Banner title={p.name} crumbs={[{ href: '/products/', label: 'Products' }, { href: `/products/${cat.slug}/`, label: cat.name }, { href: productUrl(p), label: p.name }]} />
 
   <section class="section">
@@ -78,7 +78,7 @@ const schema = {
 
   <section class="section soft" id="quote">
     <div class="wrap">
-      <div class="head"><span class="eyebrow">Request a quote</span><h2>Get a quote for {p.name.replace(/^Organic /, 'organic ')}</h2><p class="muted">Tell us the volume and packaging you need. We reply within one business day.</p></div>
+      <div class="head"><span class="eyebrow">Request a quote</span><h2>Get a quote for {p.name.toLowerCase()}</h2><p class="muted">Tell us the volume and packaging you need. We reply within one business day.</p></div>
       <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px">
         <QuoteForm product={p.name} />
       </div>
