@@ -11,7 +11,9 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[]; // extra JSON-LD
   image?: string;
 }
-const { title, schema, image } = Astro.props;
+import { photo } from '../lib/photo';
+const { title, schema } = Astro.props;
+const image = Astro.props.image ?? photo('og-share', '');
 const description = Astro.props.description.length > 160 ? Astro.props.description.slice(0, 157).replace(/\s+\S*$/, '') + '…' : Astro.props.description;
 const fullTitle = Astro.url.pathname === '/' ? `${site.name} | ${title}` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
