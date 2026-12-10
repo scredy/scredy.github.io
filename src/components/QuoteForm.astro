@@ -18,7 +18,7 @@ const connected = Boolean(forms.accessKey);
   <div class="field"><label for={`${id}-phone`}>Phone or WhatsApp</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" /></div>
   <div class="field"><label for={`${id}-country`}>Country</label><input id={`${id}-country`} name="country" autocomplete="country-name" required /></div>
   {kind !== 'contact' && (
-    <div class="field"><label for={`${id}-product`}>Product</label><input id={`${id}-product`} name="product" value={product} placeholder="e.g. Organic dried banana coins" /></div>
+    <div class="field"><label for={`${id}-product`}>Product</label><input id={`${id}-product`} name="product" value={product} placeholder="e.g. Dried banana coins" /></div>
   )}
   {kind !== 'contact' && (
     <div class="field"><label for={`${id}-qty`}>Quantity needed</label><input id={`${id}-qty`} name="quantity" placeholder="e.g. 2 MT per month" /></div>
