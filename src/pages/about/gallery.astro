@@ -1,22 +1,27 @@
 ---
+import { photo } from '../../lib/photo';
 import Base from '../../layouts/Base.astro';
 import Banner from '../../components/Banner.astro';
 // Add photos to /public/images/gallery/ and list them here.
-// DEMO: these come from Mico's packaging concept renders. Replace with real farm and factory photos.
+// DEMO: AI-generated scenes. Replace with Mico's own farm and factory photos before launch.
 const photos: { src: string; alt: string }[] = [
-  { src: '/images/scenes/hero-banana.webp', alt: 'Dried banana range' },
-  { src: '/images/scenes/range-mango.webp', alt: 'Dried mango range' },
-  { src: '/images/scenes/fresh-papaya.webp', alt: 'Fresh papaya and dried papaya strips' },
-  { src: '/images/scenes/range-jackfruit.webp', alt: 'Dried jackfruit range' },
-  { src: '/images/scenes/banana-blossom.webp', alt: 'Dried banana blossom' },
-  { src: '/images/scenes/young-jackfruit.webp', alt: 'Dried young jackfruit' },
-  { src: '/images/scenes/banana-coins-bowl.webp', alt: 'Banana coins in a bowl' },
-  { src: '/images/scenes/mango-cheek.webp', alt: 'Cut fresh mango' },
-  { src: '/images/scenes/group-powders.webp', alt: 'Fruit powders' },
-  { src: '/images/scenes/group-canned.webp', alt: 'Fruit in natural juice' },
-  { src: '/images/scenes/group-coconut.webp', alt: 'King coconut water' },
-  { src: '/images/scenes/range-papaya.webp', alt: 'Dried papaya range' },
-];
+  ['hero-harvest', 'Carrying a banana bunch on a partner farm'],
+  ['story-pineapple-farmer', 'A partner farmer with fresh pineapples'],
+  ['supply-farmer-orchard', 'Checking mangoes in the orchard'],
+  ['supply-crates', 'Fruit collected from partner farms'],
+  ['process-receiving', 'Fruit arriving at the factory'],
+  ['story-sorting', 'Sorting bananas into crates'],
+  ['process-cutting', 'Cutting mangoes'],
+  ['story-drying-trays', 'Banana slices on drying trays'],
+  ['process-drying', 'Loading the dryer'],
+  ['process-quality', 'Quality check in the lab'],
+  ['process-packing', 'Packing dried fruit'],
+  ['about-factory', 'Our factory in Urapola'],
+  ['about-team', 'The Mico team'],
+  ['csr-training', 'Farmer field day'],
+  ['csr-tree-planting', 'Tree planting with farmers'],
+  ['csr-womens-group', 'Women’s savings group'],
+].map(([n, alt]) => ({ src: photo(n, '/images/scenes/hero-banana.webp'), alt }));
 const placeholders = ['Organic farm', 'Fresh fruit arriving', 'Cutting line', 'Drying', 'Quality check', 'Packing', 'Finished products', 'Container loading'];
 ---
 <Base title="Gallery: farms, fruit and factory" description="Photos of Mico Ceylon Organics' partner farms, fresh fruit, production facility and finished organic products in Sri Lanka.">
